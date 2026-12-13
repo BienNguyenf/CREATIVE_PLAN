@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Viettel — Khơi Mạch Từ Tim · Bật Sức Mạnh Việt | Chủ Đề Chiến Lược Năm</title>
+  <meta name="description" content="Khơi mạch từ tim — Bật sức mạnh Việt. Khi mỗi vi mạch 5G & AI tự chủ của Viettel đều mang nhịp đập vị nhân sinh, trao quyền năng công nghệ cao vào tay mọi người Việt." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --color-primary: #C8002B;
+      --color-primary-light: #EE0033;
+      --color-primary-dark: #9E0022;
+      --color-secondary: #0F172A;
+      --color-accent: #F59E0B;
+      --color-neutral-50: #FAFAFA;
+      --color-neutral-100: #F4F4F6;
+      --color-neutral-200: #E4E4E7;
+      --color-neutral-500: #6B7280;
+      --color-neutral-800: #1F2937;
+      --color-neutral-900: #090D16;
+      --color-success: #047857;
+      --color-warning: #B45309;
+      --color-error: #B91C1C;
+      --font-heading: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      --font-body: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --radius: 16px;
+      --container: 1240px;
+    }
+
+    html {
+      scroll-padding-block-start: 84px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--color-neutral-800);
+      background: #FFFFFF;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @media (max-width: 639px) {
+      body { padding-bottom: 88px; }
+    }
+
+    a, button, summary {
+      transition: all 0.2s ease;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--color-accent);
+      outline-offset: 3px;
+    }
+
+    .container {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    @media (min-width: 768px) {
+      .container { padding: 0 32px; }
+    }
+
+    /* 1. Minimal Conversion Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(9, 13, 22, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .header-inner {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: #FFFFFF;
+      text-decoration: none;
+    }
+
+    .logo-svg {
+      height: 36px;
+      width: auto;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    @media (min-width: 860px) {
+      .nav-links { display: flex; }
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.82);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover { color: #FFFFFF; }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 12px;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--color-primary);
+      color: #FFFFFF;
+      min-height: 50px;
+      padding: 13px 28px;
+      font-size: 16px;
+      box-shadow: 0 12px 28px rgba(200, 0, 43, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: var(--color-primary-light);
+      transform: translateY(-1px);
+      box-shadow: 0 16px 34px rgba(238, 0, 51, 0.42);
+    }
+
+    .btn-sm {
+      min-height: 40px;
+      padding: 8px 18px;
+      font-size: 14px;
+      border-radius: 10px;
+    }
+
+    .btn-ghost-dark {
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      min-height: 50px;
+      padding: 13px 24px;
+      font-size: 16px;
+    }
+
+    .btn-ghost-dark:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    /* 2. Hero Section (Above-the-Fold, LCP Optimized) */
+    .hero {
+      position: relative;
+      background: var(--color-neutral-900);
+      color: #FFFFFF;
+      overflow: hidden;
+      padding: 56px 0 72px;
+      isolation: isolate;
+    }
+
+    @media (min-width: 1024px) {
+      .hero { padding: 88px 0 104px; }
+    }
+
+    .hero-glow {
+      position: absolute;
+      top: -120px;
+      left: -80px;
+      width: 560px;
+      height: 560px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(238, 0, 51, 0.24) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    @media (min-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 56px;
+      }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(238, 0, 51, 0.16);
+      border: 1px solid rgba(238, 0, 51, 0.45);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #FF8FA3;
+      margin-bottom: 22px;
+    }
+
+    .pulse-indicator {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--color-primary-light);
+      box-shadow: 0 0 10px var(--color-primary-light);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .pulse-indicator {
+        animation: pulseBeat 1.8s ease-in-out infinite;
+      }
+    }
+
+    @keyframes pulseBeat {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.65; }
+    }
+
+    .hero h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(32px, 4.5vw, 58px);
+      font-weight: 900;
+      line-height: 1.17;
+      letter-spacing: -0.025em;
+      color: #F8FAFC;
+    }
+
+    .hero h1 .text-gradient {
+      background: linear-gradient(92deg, #FF244E 0%, #FF5E3A 54%, #FBBF24 100%);
+      background: linear-gradient(92deg in oklab, #FF244E 0%, #FF5E3A 54%, #FBBF24 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      margin-top: 22px;
+      font-size: clamp(17px, 1.4vw, 20px);
+      color: rgba(255, 255, 255, 0.84);
+      max-width: 54ch;
+      line-height: 1.6;
+    }
+
+    .hero-ctas {
+      margin-top: 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .hero-ctas {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    .hero-trust {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px 24px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .hero-trust span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hero-visual-card {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), 0 0 60px rgba(238, 0, 51, 0.18);
+      background: #0D1322;
+    }
+
+    .hero-visual-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .hero-visual-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      background: rgba(15, 23, 42, 0.92);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .hero-visual-caption code {
+      font-family: var(--font-mono);
+      color: #FBBF24;
+      font-weight: 700;
+    }
+
+    /* 3. Social Proof & National Scale Stats Bar */
+    .stats-bar {
+      background: var(--color-neutral-50);
+      border-bottom: 1px solid var(--color-neutral-200);
+      padding: 40px 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    @media (min-width: 900px) {
+      .stats-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .stat-card {
+      text-align: center;
+      padding: 8px 12px;
+    }
+
+    .stat-num {
+      font-family: var(--font-heading);
+      font-size: clamp(28px, 3.4vw, 42px);
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--color-primary);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .stat-label {
+      margin-top: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--color-neutral-900);
+    }
+
+    .stat-sub {
+      margin-top: 2px;
+      font-size: 12.5px;
+      color: var(--color-neutral-500);
+    }
+
+    /* Shared Section Headings */
+    .section {
+      padding: 80px 0;
+    }
+
+    @media (min-width: 1024px) {
+      .section { padding: 108px 0; }
+    }
+
+    .section-gray { background: var(--color-neutral-50); }
+    .section-dark { background: var(--color-neutral-900); color: #FFFFFF; }
+
+    .section-header {
+      max-width: 720px;
+      margin: 0 auto 56px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--color-primary);
+      margin-bottom: 12px;
+    }
+
+    .section-dark .eyebrow { color: #FF6B88; }
+
+    .section-header h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(28px, 3.4vw, 42px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--color-neutral-900);
+      line-height: 1.18;
+    }
+
+    .section-dark .section-header h2 { color: #FFFFFF; }
+
+    .section-header p {
+      margin-top: 14px;
+      font-size: 17px;
+      color: var(--color-neutral-500);
+    }
+
+    .section-dark .section-header p { color: rgba(255, 255, 255, 0.74); }
+
+    /* 4. Bento Grid — 3 Tầng Nghĩa Chiến Lược "MỞ MẠCH" */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 900px) {
+      .bento-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .bento-span-2 {
+        grid-column: span 2;
+      }
+    }
+
+    .bento-card {
+      border-radius: 22px;
+      padding: 32px;
+      border: 1px solid var(--color-neutral-200);
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 280px;
+    }
+
+    .bento-card.featured {
+      background: linear-gradient(135deg, #090D16 0%, #1E1020 55%, #8A001E 100%);
+      color: #FFFFFF;
+      border-color: rgba(238, 0, 51, 0.35);
+    }
+
+    .bento-card.crimson {
+      background: linear-gradient(145deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+      color: #FFFFFF;
+      border: none;
+    }
+
+    .bento-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--color-neutral-100);
+      color: var(--color-primary);
+      margin-bottom: 24px;
+    }
+
+    .bento-card.featured .bento-tag,
+    .bento-card.crimson .bento-tag {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+    }
+
+    .bento-card h3 {
+      font-size: 23px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--color-neutral-900);
+    }
+
+    .bento-card.featured h3,
+    .bento-card.crimson h3 { color: #FFFFFF; }
+
+    .bento-card p {
+      margin-top: 10px;
+      font-size: 15.5px;
+      color: var(--color-neutral-500);
+    }
+
+    .bento-card.featured p,
+    .bento-card.crimson p { color: rgba(255, 255, 255, 0.86); }
+
+    /* 5. Interactive Audience Tabs (How It Works across B2C / SME / B2G-B2B) */
+    .tabs-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 40px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--color-neutral-200);
+      background: #FFFFFF;
+      color: var(--color-neutral-800);
+      font-family: var(--font-heading);
+      font-size: 15px;
+      font-weight: 700;
+      padding: 12px 22px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      color: #FFFFFF;
+      box-shadow: 0 8px 22px rgba(200, 0, 43, 0.25);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 860px) {
+      .steps-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .step-card {
+      background: #FFFFFF;
+      border: 1px solid var(--color-neutral-200);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+    }
+
+    .step-num {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(200, 0, 43, 0.1);
+      color: var(--color-primary);
+      font-family: var(--font-mono);
+      font-size: 17px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .step-card h3 {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--color-neutral-900);
+    }
+
+    .step-card p {
+      margin-top: 8px;
+      font-size: 15px;
+      color: var(--color-neutral-500);
+    }
+
+    /* 6. Real-World Proof Stories ("Đỉnh Cao Để Đời Thường Hơn") */
+    .stories-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 900px) {
+      .stories-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .story-card {
+      background: var(--color-neutral-50);
+      border: 1px solid var(--color-neutral-200);
+      border-radius: 20px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .story-metric {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--color-primary);
+      background: rgba(200, 0, 43, 0.08);
+      padding: 5px 11px;
+      border-radius: 6px;
+      align-self: flex-start;
+    }
+
+    .story-quote {
+      font-size: 16px;
+      color: var(--color-neutral-800);
+      font-weight: 500;
+      line-height: 1.65;
+    }
+
+    .story-author strong {
+      display: block;
+      font-size: 15px;
+      color: var(--color-neutral-900);
+    }
+
+    .story-author span {
+      font-size: 13px;
+      color: var(--color-neutral-500);
+    }
+
+    /* 7. Key Visual Poster Showcase Block */
+    .kv-showcase {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 24px;
+      padding: 32px;
+    }
+
+    @media (min-width: 920px) {
+      .kv-showcase {
+        grid-template-columns: 0.9fr 1.1fr;
+        padding: 48px;
+      }
+    }
+
+    .kv-preview-frame {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      aspect-ratio: 16 / 10;
+      background: #05070C;
+    }
+
+    .kv-preview-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: right center;
+      transform: translateX(4%) scale(1.02);
+    }
+
+    .kv-overlay-mini {
+      position: absolute;
+      inset: 0;
+      padding: 24px;
+      background:
+        linear-gradient(90deg, rgba(7, 11, 20, 0.96) 0%, rgba(7, 11, 20, 0.86) 44%, rgba(7, 11, 20, 0.08) 68%, transparent 100%),
+        linear-gradient(180deg, transparent 40%, rgba(7, 11, 20, 0.85) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .kv-overlay-mini strong {
+      max-width: 52%;
+      font-size: clamp(16px, 1.9vw, 22px);
+      font-weight: 900;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+
+    .kv-specs {
+      list-style: none;
+      margin: 20px 0 28px;
+      display: grid;
+      gap: 10px;
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    /* 8. FAQ Accordion */
+    .faq-list {
+      max-width: 820px;
+      margin: 0 auto;
+      display: grid;
+      gap: 14px;
+    }
+
+    details.faq-item {
+      background: #FFFFFF;
+      border: 1px solid var(--color-neutral-200);
+      border-radius: 14px;
+      padding: 18px 22px;
+    }
+
+    details.faq-item summary {
+      font-weight: 700;
+      font-size: 16.5px;
+      color: var(--color-neutral-900);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    details.faq-item summary::-webkit-details-marker { display: none; }
+
+    details.faq-item summary::after {
+      content: '+';
+      font-family: var(--font-mono);
+      font-size: 20px;
+      color: var(--color-primary);
+    }
+
+    details.faq-item[open] summary::after { content: '−'; }
+
+    details.faq-item p {
+      margin-top: 12px;
+      font-size: 15px;
+      color: var(--color-neutral-500);
+      padding-top: 12px;
+      border-top: 1px solid var(--color-neutral-100);
+    }
+
+    /* 9. Final CTA Banner */
+    .final-cta {
+      background: linear-gradient(135deg, #090D16 0%, #3A0412 50%, #9E0022 100%);
+      color: #FFFFFF;
+      text-align: center;
+      padding: 84px 20px;
+    }
+
+    .final-cta h2 {
+      font-size: clamp(30px, 4vw, 48px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      max-width: 720px;
+      margin: 0 auto;
+      line-height: 1.14;
+    }
+
+    .final-cta p {
+      margin: 18px auto 32px;
+      max-width: 580px;
+      font-size: 17px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* 10. Footer */
+    .site-footer {
+      background: #060910;
+      color: rgba(255, 255, 255, 0.65);
+      padding: 40px 0;
+      font-size: 13.5px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    /* Mobile Sticky CTA Bar — shown after scrolling past Hero CTAs */
+    .mobile-sticky-cta {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(9, 13, 22, 0.94);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      display: flex;
+      gap: 10px;
+      transform: translateY(105%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+    }
+
+    .mobile-sticky-cta.is-visible {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    @media (min-width: 640px) {
+      .mobile-sticky-cta { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="logo-link" aria-label="Trang chủ Chiến dịch Viettel Khơi Mạch Từ Tim Bật Sức Mạnh Việt">
+        <svg class="logo-svg" viewBox="0 0 210 52" fill="none" aria-hidden="true">
+          <rect x="2" y="6" width="38" height="34" rx="11" fill="#EE0033"/>
+          <path d="M14 40L10 48L22 40H14Z" fill="#EE0033"/>
+          <path d="M9 23H14.5L17.5 15L22 31L25.5 20L28 23H33" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="50" y="34" fill="#FFFFFF" font-family="'Be Vietnam Pro', sans-serif" font-size="33" font-weight="800" letter-spacing="-0.04em">viettel</text>
+        </svg>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#tam-nhin">4 Mạch Nguồn Chiến Lược</a></li>
+        <li><a href="#ung-dung">Giải Pháp Thực Tiễn</a></li>
+        <li><a href="#thuc-chung">Ứng Dụng Đời Thường</a></li>
+        <li><a href="#key-visual">Key Visual Master</a></li>
+      </ul>
+
+      <div class="header-actions">
+        <a href="./poster.html" class="btn btn-primary btn-sm">Mở Poster KV</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. Above-the-Fold Hero Section -->
+  <section class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge">
+          <span class="pulse-indicator" aria-hidden="true"></span>
+          Chủ Đề Chiến Lược Năm · Technology with Heart
+        </div>
+
+        <h1>
+          <span style="display:block;white-space:nowrap;">Khơi mạch từ tim</span>
+          <span class="text-gradient" style="display:block;white-space:nowrap;">Bật sức mạnh Việt</span>
+        </h1>
+
+        <p class="hero-sub">
+          Khi mỗi vi mạch 5G &amp; AI đều mang nhịp đập vị nhân sinh — công nghệ đỉnh cao tự chủ của Viettel hóa thành sức mạnh bình dị trong tay từng người Việt.
+        </p>
+
+        <div class="hero-ctas">
+          <a href="#ung-dung" class="btn btn-primary">Khám phá hệ sinh thái 5G &amp; AI</a>
+          <a href="./poster.html" class="btn btn-ghost-dark">Xem Key Visual Poster →</a>
+        </div>
+
+        <div class="hero-trust">
+          <span>✓ Hạ tầng 5G phủ 63/63 tỉnh thành</span>
+          <span>✓ Tự chủ Chip 5G DFE Make in Vietnam</span>
+          <span>✓ Hệ sinh thái Human AI tiếng Việt</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="hero-visual-card">
+          <img
+            src="./assets/key-visual-art.jpg"
+            alt="Key Visual Viettel Khơi Mạch Từ Tim: Vi mạch bán dẫn tỏa luồng sợi quang đỏ vàng tạo hình nhịp đập trái tim trên bầu trời Việt Nam"
+            width="1600"
+            height="900"
+            fetchpriority="high"
+          />
+          <div class="hero-visual-caption">
+            <span>Biểu tượng chủ đạo: <strong>Nhịp Tim × Vi Mạch × Hạ Tầng Số</strong></span>
+            <code>5G DFE · 1,000 TỶ OPS</code>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Social Proof / National Tech Scale Bar -->
+  <section class="stats-bar" aria-label="Những con số năng lực công nghệ lõi Viettel">
+    <div class="container stats-grid">
+      <div class="stat-card">
+        <div class="stat-num">63/63</div>
+        <div class="stat-label">Tỉnh thành phủ sóng 5G</div>
+        <div class="stat-sub">Từ đô thị trung tâm đến biên cương, hải đảo</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">1.000 Tỷ</div>
+        <div class="stat-label">Phép tính / giây</div>
+        <div class="stat-sub">Trên vi mạch Chip 5G DFE do kỹ sư Viettel thiết kế</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Tự chủ mạng lõi &amp; an ninh</div>
+        <div class="stat-sub">Đảm bảo chủ quyền số quốc gia an toàn tuyệt đối</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">11</div>
+        <div class="stat-label">Thị trường quốc tế</div>
+        <div class="stat-sub">Đưa tri thức và công nghệ Việt vươn tầm thế giới</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Bento Grid — 3 Tầng Nghĩa Chiến Lược "MỞ MẠCH" -->
+  <section class="section" id="tam-nhin">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Ý niệm sáng tạo cốt lõi</span>
+        <h2>“Khơi Mạch Từ Tim” — Bốn mạch nguồn kiến tạo sức mạnh Việt</h2>
+        <p>Không phô trương thông số kỹ thuật xa cách — chữ “Mạch” kết tinh trọn vẹn triết lý nhân văn của Viettel với năng lực tự chủ công nghệ lõi quốc gia.</p>
+      </div>
+
+      <div class="bento-grid">
+        <article class="bento-card featured bento-span-2">
+          <span class="bento-tag">01 · Mạch Trái Tim (Humanism)</span>
+          <div>
+            <h3>Công nghệ từ trái tim — Không ai đứng ngoài cuộc chơi số</h3>
+            <p>Công nghệ càng tiến xa, khoảng cách giữa con người càng phải gần lại. Mọi thuật toán AI và trạm phát 5G của Viettel đều bắt đầu từ câu hỏi: giải quyết bài toán thiết thực nào cho người dân Việt Nam?</p>
+          </div>
+        </article>
+
+        <article class="bento-card crimson">
+          <span class="bento-tag">02 · Vi Mạch Tự Chủ</span>
+          <div>
+            <h3>Làm chủ Chip 5G &amp; Thiết bị lõi</h3>
+            <p>Khẳng định trí tuệ kỹ sư Việt với hệ sinh thái phần cứng – phần mềm 5G Make in Vietnam ngang tầm thế giới.</p>
+          </div>
+        </article>
+
+        <article class="bento-card">
+          <span class="bento-tag">03 · Huyết Mạch Quốc Gia</span>
+          <div>
+            <h3>Hạ tầng số siêu tốc độ, độ trễ siêu thấp</h3>
+            <p>Khơi thông dòng chảy dữ liệu cho nhà máy thông minh, y tế từ xa, giao thông số và thương mại điện tử xuyên biên giới.</p>
+          </div>
+        </article>
+
+        <article class="bento-card bento-span-2">
+          <span class="bento-tag">04 · Mạch Trí Tuệ Việt (Human AI)</span>
+          <div>
+            <h3>AI thấu hiểu tiếng Việt và văn hóa Việt</h3>
+            <p>Từ Trợ lý ảo Pháp luật phục vụ ngành tòa án, công chức đến Human AI Vi An và công cụ trợ lý số cho hàng triệu hộ kinh doanh nhỏ lẻ trên khắp Việt Nam.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Interactive Audience Switcher — 3 Bước Hòa Nhịp Mạch Số -->
+  <section class="section section-gray" id="ung-dung">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Triển khai đa phân khúc</span>
+        <h2>Bật sức mạnh số theo đúng cách của bạn</h2>
+        <p>Chọn từng nhóm đối tượng để xem cách chủ đề “Khơi Mạch Từ Tim · Bật Sức Mạnh Việt” chuyển hóa thành giải pháp cụ thể.</p>
+      </div>
+
+      <div class="tabs-nav" role="tablist" aria-label="Đối tượng thụ hưởng chiến dịch">
+        <button type="button" class="tab-btn" role="tab" aria-selected="true" id="tab-b2c" onclick="switchAudience('b2c')">Người Dùng &amp; Gia Đình (B2C)</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tab-sme" onclick="switchAudience('sme')">Tiểu Thương &amp; Hộ Kinh Doanh</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tab-b2b" onclick="switchAudience('b2b')">Doanh Nghiệp &amp; Chính Phủ Số</button>
+      </div>
+
+      <div class="steps-grid" id="audiencePanel" role="tabpanel" aria-labelledby="tab-b2c">
+        <!-- Populated dynamically, initialized with B2C static markup for zero CLS -->
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <h3>Chạm 5G tức thì trên thiết bị sẵn có</h3>
+          <p>Kích hoạt gói 5G Viettel chỉ trong 1 chạm trên My Viettel — tốc độ gấp 10 lần cho học tập, giải trí Cloud Gaming và kết nối gia đình mượt mà.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <h3>Trợ lý AI &amp; Tài chính số toàn dân</h3>
+          <p>Thanh toán không tiền mặt với Viettel Money và tương tác giọng nói tiếng Việt tự nhiên ngay cả với người lớn tuổi ở nông thôn.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <h3>An toàn trên không gian mạng</h3>
+          <p>Lá chắn bảo mật tự động nhận diện cuộc gọi/tin nhắn giả mạo, bảo vệ từng thành viên trong gia đình trước rủi ro lừa đảo số.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Real-World Proof ("Đỉnh Cao Để Đời Thường Hơn") -->
+  <section class="section" id="thuc-chung">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Thực chứng chiến lược</span>
+        <h2>Công nghệ đỉnh cao để cuộc sống đời thường hơn</h2>
+        <p>Sức mạnh của 1.000 tỷ phép tính mỗi giây chỉ thực sự có ý nghĩa khi tạo ra thay đổi thật cho con người thật.</p>
+      </div>
+
+      <div class="stories-grid">
+        <article class="story-card">
+          <span class="story-metric">Y TẾ TỪ XA · 5G TELEHEALTH</span>
+          <p class="story-quote">Đường truyền 5G băng thông rộng giúp truyền trực tiếp hình ảnh chẩn đoán độ phân giải cao từ tuyến cơ sở miền núi, hải đảo về bệnh viện tuyến trên, rút ngắn thời gian vàng hội chẩn cấp cứu.</p>
+          <div class="story-author">
+            <strong>Y tế thông minh &amp; Hội chẩn từ xa</strong>
+            <span>Thu hẹp khoảng cách chăm sóc sức khỏe toàn dân</span>
+          </div>
+        </article>
+
+        <article class="story-card">
+          <span class="story-metric">HUMAN AI · TIẾNG VIỆT CHUYÊN SÂU</span>
+          <p class="story-quote">Hệ thống Trợ lý ảo Pháp luật và trợ lý AI công vụ hỗ trợ tra cứu hàng trăm nghìn văn bản quy phạm bằng ngôn ngữ tiếng Việt tự nhiên chỉ trong vài giây, giảm tải áp lực xử lý hồ sơ.</p>
+          <div class="story-author">
+            <strong>Hệ sinh thái Trợ lý ảo Viettel AI</strong>
+            <span>Ứng dụng NLP &amp; LLM tối ưu riêng cho người Việt</span>
+          </div>
+        </article>
+
+        <article class="story-card">
+          <span class="story-metric">5G PRIVATE NETWORK · SMART FACTORY</span>
+          <p class="story-quote">Mạng 5G dùng riêng kết nối đồng bộ hàng nghìn cảm biến IoT và robot tự hành trong khu công nghiệp, cảng biển mà không cần đi cáp phức tạp, đảm bảo an toàn dữ liệu nội bộ.</p>
+          <div class="story-author">
+            <strong>Hạ tầng Sản xuất &amp; Logistics Thông minh</strong>
+            <span>Giải pháp Viettel Enterprise 5G &amp; Sovereign Cloud</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Key Visual Poster Showcase Section -->
+  <section class="section section-dark" id="key-visual">
+    <div class="container">
+      <div class="kv-showcase">
+        <div class="kv-preview-frame">
+          <img src="./assets/key-visual-art.jpg" alt="Bản xem trước Key Visual Master Khơi Mạch Từ Tim Bật Sức Mạnh Việt" width="800" height="500" loading="lazy" />
+          <div class="kv-overlay-mini">
+            <span style="font-family:var(--font-mono);font-size:11px;color:#FBBF24;letter-spacing:0.1em;margin-bottom:6px;">KEY VISUAL MASTER</span>
+            <strong>
+              <span style="display:block;white-space:nowrap;">KHƠI MẠCH TỪ TIM</span>
+              <span style="display:block;white-space:nowrap;background:linear-gradient(92deg in oklab,#FF244E 0%,#FF5E3A 54%,#FBBF24 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">BẬT SỨC MẠNH VIỆT</span>
+            </strong>
+          </div>
+        </div>
+
+        <div>
+          <span class="eyebrow">Hệ thống nhận diện chiến dịch</span>
+          <h2 style="font-size:clamp(26px,3vw,36px);font-weight:800;line-height:1.2;">Bộ Key Visual Poster đa định dạng sẵn sàng cho In ấn, OOH &amp; Digital</h2>
+          <ul class="kv-specs">
+            <li>✓ Hỗ trợ chuyển đổi trực tiếp giữa <strong>Poster dọc (4:5 / A3)</strong> và <strong>Master Billboard ngang (16:9)</strong>.</li>
+            <li>✓ Chữ vector tiếng Việt sắc nét tuyệt đối (có thể sửa trực tiếp ngày/địa điểm cho từng sự kiện Tập đoàn).</li>
+            <li>✓ Tích hợp khung an toàn (Safe Margin), dấu căn in (Crop/Registration Marks) và xuất PDF 300 DPI.</li>
+          </ul>
+          <a href="./poster.html" class="btn btn-primary">Mở trang Poster Key Visual đầy đủ →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FAQ Section -->
+  <section class="section section-gray">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Giải đáp chiến lược</span>
+        <h2>Câu hỏi thường gặp khi triển khai chủ đề năm</h2>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Chủ đề “Khơi Mạch Từ Tim — Bật Sức Mạnh Việt” kết nối thế nào với định vị “Technology with Heart”?</summary>
+          <p>Cặp vế đối xứng 4/4 nối trực tiếp nguồn cội nhân văn (“Khơi mạch từ tim” — nhịp đập vị nhân sinh của người Viettel) với nội lực công nghệ lõi tự chủ (“Bật sức mạnh Việt” — vi mạch bán dẫn, hạ tầng 5G toàn trình và hệ sinh thái Human AI).</p>
+        </details>
+        <details class="faq-item">
+          <summary>Chủ đề này biến tấu ra sao cho Sự kiện Tập đoàn (Kick-off / Hội nghị) và Chiến dịch Đại chúng?</summary>
+          <p>Theo kiến trúc Umbrella Theme: Tại Đại hội / Triển lãm công nghệ (MWC, VIIE) giữ nguyên khẩu khí hào sảng “Khơi Mạch Từ Tim — Bật Sức Mạnh Việt”; khi xuống các chiến dịch sản phẩm B2C / giới trẻ có thể linh hoạt theo từng điểm chạm “Chạm Mạch 5G — Bứt Phá Theo Cách Của Bạn”.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Làm sao xuất file Poster Key Visual để đưa vào Slide Pitching hoặc in ấn?</summary>
+          <p>Mở trang Poster Key Visual Master, chọn chế độ Ngang (16:9 Slide/OOH) hoặc Dọc (4:5/A3 với ảnh nền khoảng âm riêng biệt không đè chữ), sau đó bấm “Xuất PDF / In 300 DPI”.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Final CTA -->
+  <section class="final-cta">
+    <div class="container">
+      <h2>Sẵn sàng khơi thông mạch số Việt Nam cùng Viettel</h2>
+      <p>Trải nghiệm trọn bộ Key Visual Poster và hệ thống thông điệp chiến dịch năm được thiết kế đồng bộ cho cả Digital, OOH và Sự kiện Tập đoàn.</p>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:14px;">
+        <a href="./poster.html" class="btn btn-primary">Mở Poster Key Visual Master</a>
+        <a href="#tam-nhin" class="btn btn-ghost-dark">Xem lại 3 tầng chiến lược</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Footer -->
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>© Creative Campaign Demo — <strong>Viettel: Khơi Mạch Từ Tim · Bật Sức Mạnh Việt</strong></div>
+      <div>Thiết kế &amp; Kiểm định theo chuẩn <code>meaningful-typography</code> · <code>spatial-coordinate-layout</code> · <code>editorial-qa</code></div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky CTA -->
+  <div class="mobile-sticky-cta">
+    <a href="./poster.html" class="btn btn-primary" style="width:100%;min-height:46px;font-size:15px;">Xem Key Visual Poster →</a>
+  </div>
+
+  <script>
+    const AUDIENCE_DATA = {
+      b2c: [
+        {
+          num: '01',
+          title: 'Chạm 5G tức thì trên thiết bị sẵn có',
+          desc: 'Kích hoạt gói 5G Viettel chỉ trong 1 chạm trên My Viettel — tốc độ gấp 10 lần cho học tập, giải trí Cloud Gaming và kết nối gia đình mượt mà.'
+        },
+        {
+          num: '02',
+          title: 'Trợ lý AI & Tài chính số toàn dân',
+          desc: 'Thanh toán không tiền mặt với Viettel Money và tương tác giọng nói tiếng Việt tự nhiên ngay cả với người lớn tuổi ở nông thôn.'
+        },
+        {
+          num: '03',
+          title: 'An toàn trên không gian mạng',
+          desc: 'Lá chắn bảo mật tự động nhận diện cuộc gọi/tin nhắn giả mạo, bảo vệ từng thành viên trong gia đình trước rủi ro lừa đảo số.'
+        }
+      ],
+      sme: [
+        {
+          num: '01',
+          title: 'Livestream & Bán hàng đa kênh không độ trễ',
+          desc: 'Đường truyền 5G uplink tốc độ cao giúp nhà bán hàng và nông dân livestream trực tiếp từ vườn trồng, xưởng sản xuất với chất lượng 4K sắc nét.'
+        },
+        {
+          num: '02',
+          title: 'Hóa đơn điện tử & Quản trị bằng AI',
+          desc: 'Tự động hóa sổ sách, chữ ký số MySign và chăm sóc khách hàng 24/7 bằng trợ lý AI tiếng Việt chi phí tối ưu.'
+        },
+        {
+          num: '03',
+          title: 'Kết nối Logistics thông minh toàn quốc',
+          desc: 'Đồng bộ đơn hàng tức thì với mạng lưới Viettel Post phủ tới tận xã/huyện, rút ngắn thời gian giao nhận nông sản và hàng hóa.'
+        }
+      ],
+      b2b: [
+        {
+          num: '01',
+          title: 'Triển khai 5G Private Network chuyên biệt',
+          desc: 'Thiết lập mạng 5G dùng riêng cho khu công nghiệp, cảng biển, bệnh viện với độ trễ dưới 10ms và bảo mật dữ liệu nội bộ tuyệt đối.'
+        },
+        {
+          num: '02',
+          title: 'Tích hợp Sovereign Cloud & Human AI',
+          desc: 'Vận hành mô hình AI tiếng Việt chuyên ngành (Pháp luật, Y tế, Tài chính, Hành chính công) trên hạ tầng Viettel Cloud đạt chuẩn Tier III.'
+        },
+        {
+          num: '03',
+          title: 'Bảo vệ chủ quyền số 24/7 (Viettel SOC)',
+          desc: 'Giám sát an toàn thông tin toàn diện bởi đội ngũ chuyên gia an ninh mạng hàng đầu khu vực.'
+        }
+      ]
+    };
+
+    function switchAudience(key) {
+      const buttons = {
+        b2c: document.getElementById('tab-b2c'),
+        sme: document.getElementById('tab-sme'),
+        b2b: document.getElementById('tab-b2b')
+      };
+      Object.keys(buttons).forEach((k) => {
+        buttons[k].setAttribute('aria-selected', k === key ? 'true' : 'false');
+      });
+      const panel = document.getElementById('audiencePanel');
+      panel.setAttribute('aria-labelledby', 'tab-' + key);
+      panel.innerHTML = AUDIENCE_DATA[key].map((item) => `
+        <div class="step-card">
+          <div class="step-num">${item.num}</div>
+          <h3>${item.title}</h3>
+          <p>${item.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    const stickyBar = document.querySelector('.mobile-sticky-cta');
+    window.addEventListener('scroll', () => {
+      if (!stickyBar) return;
+      stickyBar.classList.toggle('is-visible', window.scrollY > 420);
+    }, { passive: true });
+  </script>
+</body>
+</html>

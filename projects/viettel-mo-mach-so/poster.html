@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Key Visual Master — Viettel: Khơi Mạch Từ Tim · Bật Sức Mạnh Việt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* 60-30-10 Split-Toned Color Grading System */
+      --bg-obsidian: #070B14;         /* 60% Cool Obsidian Shadow (H: ~258°) */
+      --surface-glass: rgba(11, 17, 30, 0.78); /* 30% Structural Tinted Slate */
+      --crimson-solid: #C8002B;       /* Accessible CTA Crimson (6.02:1 vs white) */
+      --crimson-spark: #EE0033;       /* 10% Viettel Peak-Chroma Signal Red */
+      --coral-bridge: #FF5E3A;        /* Analogous Hue Bridge (prevents gray midpoint) */
+      --amber-highlight: #FBBF24;     /* Warm Specular Highlight */
+      --text-ivory: #F8FAFC;          /* Warm-clean Peak Luminance L: 0.98 */
+      --text-secondary: rgba(241, 245, 249, 0.84);
+      --text-muted: rgba(203, 213, 225, 0.66);
+
+      --font-heading: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      --font-body: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #101729 0%, #04060B 75%);
+      color: var(--text-ivory);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 14px 48px;
+    }
+
+    /* Studio Toolbar */
+    .toolbar {
+      width: 100%;
+      max-width: 1220px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+      padding: 12px 18px;
+      background: rgba(11, 17, 30, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-top-color: rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      backdrop-filter: blur(14px);
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .toolbar-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(238, 0, 51, 0.18);
+      color: #FF809B;
+      border: 1px solid rgba(238, 0, 51, 0.42);
+      white-space: nowrap;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-tool {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-ivory);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn-tool:hover, .btn-tool:focus-visible {
+      background: rgba(255, 255, 255, 0.14);
+      outline: 2px solid var(--amber-highlight);
+      outline-offset: 2px;
+    }
+
+    .btn-tool.active {
+      background: var(--crimson-solid);
+      border-color: var(--crimson-spark);
+      box-shadow: 0 6px 20px rgba(200, 0, 43, 0.36);
+    }
+
+    /* ==========================================================================
+       SPATIAL COORDINATE STAGE (Normalized X% / Y% Optical Grid)
+       ========================================================================== */
+    .poster-stage {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    .poster {
+      container-type: inline-size;
+      position: relative;
+      background-color: var(--bg-obsidian);
+      border-radius: 10px;
+      overflow: hidden;
+      isolation: isolate;
+      box-shadow:
+        0 36px 96px rgba(0, 0, 0, 0.82),
+        0 0 0 1px rgba(255, 255, 255, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transition: width 0.28s ease, aspect-ratio 0.28s ease;
+    }
+
+    /* MODE 1: Widescreen Master KV (16:9 — Default "khổ ngang") */
+    .poster.mode-billboard {
+      width: min(100%, 1220px);
+      aspect-ratio: 16 / 9;
+    }
+
+    /* MODE 2: Portrait Poster (4:5 / A3 Proportional) */
+    .poster.mode-portrait {
+      width: min(100%, 780px);
+      aspect-ratio: 4 / 5;
+    }
+
+    /* Dedicated Background Artworks Mapped Per Aspect Ratio — Zero Subject Collision */
+    .poster-art {
+      position: absolute;
+      inset: 0;
+      z-index: -3;
+      background: var(--bg-obsidian);
+    }
+
+    .poster-art img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.25s ease;
+    }
+
+    /* In 16:9 mode: show horizontal artwork shifted slightly right so X ∈ [0%, 48%] is 100% pure negative space */
+    .poster.mode-billboard .art-portrait { opacity: 0; pointer-events: none; }
+    .poster.mode-billboard .art-wide {
+      opacity: 1;
+      object-position: right center;
+      transform: translateX(4%) scale(1.02);
+    }
+
+    /* In 4:5 mode: show dedicated vertical artwork where chip & pulse sit at (65% X, 30% Y) leaving Y ∈ [51%, 96%] pure negative space */
+    .poster.mode-portrait .art-wide { opacity: 0; pointer-events: none; }
+    .poster.mode-portrait .art-portrait {
+      opacity: 1;
+      object-position: center top;
+    }
+
+    /* Multi-Stop Directional Luminance Scrims (Preserves 100% focal highlight L=0.96 while holding text pocket at L≈0.09) */
+    .luminance-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    .poster.mode-billboard .luminance-scrim {
+      background:
+        /* Left Golden-Section Text Pocket Protection (X: 0% -> 49%) */
+        linear-gradient(
+          90deg,
+          rgba(7, 11, 20, 0.97) 0%,
+          rgba(7, 11, 20, 0.92) 38%,
+          rgba(7, 11, 20, 0.52) 50%,
+          rgba(7, 11, 20, 0.0) 64%
+        ),
+        /* Top & Bottom Architectural Rail Protection */
+        linear-gradient(
+          180deg,
+          rgba(7, 11, 20, 0.72) 0%,
+          rgba(7, 11, 20, 0.0) 22%,
+          rgba(7, 11, 20, 0.08) 68%,
+          rgba(7, 11, 20, 0.92) 86%,
+          rgba(7, 11, 20, 0.98) 100%
+        ),
+        /* Subtle Warm Crimson Ambient Bounce on Left Spine (Split-Toning Depth) */
+        radial-gradient(circle at 14% 44%, rgba(238, 0, 51, 0.13) 0%, transparent 44%);
+    }
+
+    .poster.mode-portrait .luminance-scrim {
+      background:
+        /* Top Header & Lower Typography Pocket Protection (Leaves Y: 14%->48% crystal clear for Chip & Pulse!) */
+        linear-gradient(
+          180deg,
+          rgba(7, 11, 20, 0.78) 0%,
+          rgba(7, 11, 20, 0.04) 16%,
+          rgba(7, 11, 20, 0.0) 44%,
+          rgba(7, 11, 20, 0.84) 56%,
+          rgba(7, 11, 20, 0.96) 74%,
+          rgba(7, 11, 20, 0.99) 100%
+        ),
+        radial-gradient(circle at 18% 64%, rgba(238, 0, 51, 0.14) 0%, transparent 46%);
+    }
+
+    /* Safe-Margin Architectural Frame & Corner Registration Coordinates */
+    .poster-frame {
+      position: absolute;
+      inset: 3.2%;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 4px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .poster.mode-billboard .poster-frame {
+      inset: 4.2% 3.4%;
+    }
+
+    .corner-mark {
+      position: absolute;
+      width: 1.5cqw;
+      height: 1.5cqw;
+      min-width: 10px;
+      min-height: 10px;
+      border-color: var(--crimson-spark);
+      border-style: solid;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .poster.mode-portrait .corner-mark.tl { top: 3.2%; left: 3.2%; border-width: 2px 0 0 2px; }
+    .poster.mode-portrait .corner-mark.tr { top: 3.2%; right: 3.2%; border-width: 2px 2px 0 0; }
+    .poster.mode-portrait .corner-mark.bl { bottom: 3.2%; left: 3.2%; border-width: 0 0 2px 2px; }
+    .poster.mode-portrait .corner-mark.br { bottom: 3.2%; right: 3.2%; border-width: 0 2px 2px 0; }
+
+    .poster.mode-billboard .corner-mark.tl { top: 4.2%; left: 3.4%; border-width: 2px 0 0 2px; }
+    .poster.mode-billboard .corner-mark.tr { top: 4.2%; right: 3.4%; border-width: 2px 2px 0 0; }
+    .poster.mode-billboard .corner-mark.bl { bottom: 4.2%; left: 3.4%; border-width: 0 0 2px 2px; }
+    .poster.mode-billboard .corner-mark.br { bottom: 4.2%; right: 3.4%; border-width: 0 2px 2px 0; }
+
+    /* ==========================================================================
+       EXACT COORDINATE LAYER PLACEMENT
+       ========================================================================== */
+    .poster-grid {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .poster.mode-billboard .poster-grid {
+      padding: 5.2% 4.8% 5.0%;
+    }
+
+    .poster.mode-portrait .poster-grid {
+      padding: 5.4% 5.6% 5.2%;
+    }
+
+    /* ZONE 1: Top Header Spine (Y ≈ 5.5% - 11%) */
+    .poster-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2cqw;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 1.4cqw;
+    }
+
+    .poster.mode-billboard .brand-logo { height: 3.1cqw; width: auto; }
+    .poster.mode-portrait .brand-logo  { height: 4.6cqw; width: auto; }
+
+    .brand-divider {
+      width: 1px;
+      height: 2.1cqw;
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .brand-ethos {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(248, 250, 252, 0.82);
+      white-space: nowrap;
+    }
+    .poster.mode-billboard .brand-ethos { font-size: 0.98cqw; }
+    .poster.mode-portrait .brand-ethos  { font-size: 1.42cqw; }
+
+    .poster-year-tag {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      padding: 0.55cqw 1.35cqw;
+      border-radius: 999px;
+      background: rgba(238, 0, 51, 0.18);
+      border: 1px solid rgba(238, 0, 51, 0.5);
+      color: var(--text-ivory);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7cqw;
+      white-space: nowrap;
+    }
+    .poster.mode-billboard .poster-year-tag { font-size: 0.95cqw; }
+    .poster.mode-portrait .poster-year-tag  { font-size: 1.35cqw; }
+
+    .pulse-dot {
+      width: 0.6cqw;
+      height: 0.6cqw;
+      min-width: 5px;
+      min-height: 5px;
+      border-radius: 50%;
+      background: var(--crimson-spark);
+      box-shadow: 0 0 10px var(--crimson-spark);
+    }
+
+    /* ZONE 2: Meaningful Typography Lockup — Protected Coordinate Pocket */
+    /* In 16:9: Left Golden-Section Column X ∈ [4.8%, 48.5%], Optical Center Y ≈ 45% (ZERO overlap with Chip at X=74%) */
+    .poster.mode-billboard .poster-hero {
+      width: 46.5%;
+      margin-top: auto;
+      margin-bottom: auto;
+    }
+
+    /* In 4:5: Lower Negative-Space Pocket Y ∈ [54%, 84%], X ∈ [5.6%, 92%] (ZERO overlap with Chip at Y=30%) */
+    .poster.mode-portrait .poster-hero {
+      width: 92%;
+      margin-top: auto;
+      margin-bottom: 2.6cqw;
+    }
+
+    /* Overline Kicker — Generous bottom clearance so Vietnamese uppercase diacritics NEVER touch */
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.9cqw;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amber-highlight);
+      white-space: nowrap;
+    }
+
+    .poster.mode-billboard .kicker {
+      font-size: 1.02cqw;
+      margin-bottom: 1.55cqw;
+    }
+
+    .poster.mode-portrait .kicker {
+      font-size: 1.48cqw;
+      margin-bottom: 2.1cqw;
+    }
+
+    .kicker::before {
+      content: '';
+      width: 2.4cqw;
+      height: 2px;
+      background: var(--crimson-spark);
+      flex-shrink: 0;
+    }
+
+    /* Monumental 2-Line Parallel Vietnamese Couplet (4 beats / 4 beats, zero orphan wraps, 1.17 line-height for diacritics) */
+    .poster-headline {
+      font-family: var(--font-heading);
+      font-weight: 900;
+      line-height: 1.17;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+      color: var(--text-ivory);
+    }
+
+    .poster.mode-billboard .poster-headline {
+      font-size: 4.15cqw;
+    }
+
+    .poster.mode-portrait .poster-headline {
+      font-size: 6.75cqw;
+    }
+
+    .headline-line {
+      display: block;
+      white-space: nowrap;
+    }
+
+    /* Mud-Free OKLab Bridged Gradient (Crimson -> Coral Bridge -> Warm Gold) */
+    .headline-accent {
+      background: linear-gradient(92deg, #FF244E 0%, #FF5E3A 54%, #FBBF24 100%);
+      background: linear-gradient(92deg in oklab, #FF244E 0%, #FF5E3A 54%, #FBBF24 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 8px 26px rgba(238, 0, 51, 0.22));
+    }
+
+    /* Semantic Phrase-Broken Subheadline (Each <span> is a complete grammatical clause) */
+    .poster-subheadline {
+      font-family: var(--font-body);
+      font-weight: 400;
+      line-height: 1.52;
+      color: var(--text-secondary);
+    }
+
+    .poster.mode-billboard .poster-subheadline {
+      margin-top: 1.35cqw;
+      font-size: 1.26cqw;
+    }
+
+    .poster.mode-portrait .poster-subheadline {
+      margin-top: 1.9cqw;
+      font-size: 2.02cqw;
+    }
+
+    .sub-phrase {
+      display: block;
+    }
+
+    /* ZONE 3: Bottom Architectural Dock (3 Pillars + CTA/QR aligned on unified bottom rail) */
+    .poster-bottom-dock {
+      display: flex;
+      flex-direction: column;
+      gap: 1.4cqw;
+    }
+
+    .poster.mode-billboard .poster-bottom-dock {
+      flex-direction: row;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 1.6cqw;
+      padding-top: 1.3cqw;
+      border-top: 1px solid rgba(255, 255, 255, 0.13);
+    }
+
+    .pillars-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.95cqw;
+      flex: 1;
+    }
+
+    .pillar-chip {
+      padding: 0.85cqw 1.05cqw;
+      background: var(--surface-glass);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-top-color: rgba(255, 255, 255, 0.18); /* Top specular luminance edge */
+      border-left: 2.5px solid var(--crimson-spark);
+      border-radius: 7px;
+      backdrop-filter: blur(10px);
+    }
+
+    .poster.mode-portrait .pillar-chip {
+      padding: 1.25cqw 1.35cqw;
+    }
+
+    .pillar-chip strong {
+      display: block;
+      font-weight: 700;
+      color: var(--text-ivory);
+      white-space: nowrap;
+    }
+    .poster.mode-billboard .pillar-chip strong { font-size: 1.05cqw; }
+    .poster.mode-portrait .pillar-chip strong  { font-size: 1.62cqw; }
+
+    .pillar-chip span {
+      display: block;
+      margin-top: 0.25cqw;
+      line-height: 1.35;
+      color: var(--text-muted);
+    }
+    .poster.mode-billboard .pillar-chip span { font-size: 0.92cqw; }
+    .poster.mode-portrait .pillar-chip span  { font-size: 1.34cqw; }
+
+    .phrase-nowrap { white-space: nowrap; }
+
+    /* Footer Metadata + QR Action Box */
+    .poster-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.4cqw;
+    }
+
+    .poster.mode-portrait .poster-footer {
+      padding-top: 1.4cqw;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .poster.mode-billboard .footer-meta {
+      display: none; /* Keeps 16:9 bottom dock ultra-clean & uncluttered */
+    }
+
+    .footer-meta {
+      display: flex;
+      gap: 2.2cqw;
+    }
+
+    .meta-item small {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 1.08cqw;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .meta-item strong {
+      display: block;
+      margin-top: 0.2cqw;
+      font-size: 1.52cqw;
+      font-weight: 700;
+      color: var(--text-ivory);
+      white-space: nowrap;
+    }
+
+    .footer-cta-box {
+      display: flex;
+      align-items: center;
+      gap: 1.05cqw;
+      flex-shrink: 0;
+    }
+
+    .poster-cta-label {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      text-align: right;
+    }
+
+    .poster-cta-pill {
+      display: inline-block;
+      background: var(--crimson-solid);
+      border: 1px solid var(--crimson-spark);
+      color: #FFFFFF;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-radius: 6px;
+      white-space: nowrap;
+      box-shadow: 0 8px 22px rgba(200, 0, 43, 0.35);
+    }
+    .poster.mode-billboard .poster-cta-pill { padding: 0.65cqw 1.25cqw; font-size: 0.96cqw; }
+    .poster.mode-portrait .poster-cta-pill  { padding: 0.9cqw 1.7cqw; font-size: 1.38cqw; }
+
+    .poster-url {
+      margin-top: 0.3cqw;
+      font-family: var(--font-mono);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .poster.mode-billboard .poster-url { font-size: 0.88cqw; }
+    .poster.mode-portrait .poster-url  { font-size: 1.22cqw; }
+
+    .qr-box {
+      background: #FFFFFF;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .poster.mode-billboard .qr-box { width: 4.1cqw; height: 4.1cqw; padding: 0.35cqw; }
+    .poster.mode-portrait .qr-box  { width: 6.2cqw; height: 6.2cqw; padding: 0.5cqw; }
+
+    @media print {
+      body { background: #000; padding: 0; }
+      .toolbar { display: none; }
+      .poster { width: 100%; box-shadow: none; border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <span class="toolbar-badge">Art Direction v2 · Chuẩn Tọa Độ &amp; Nhịp Chữ</span>
+      <span>Chủ đề năm Viettel — <strong>Khơi Mạch Từ Tim · Bật Sức Mạnh Việt</strong></span>
+    </div>
+    <div class="toolbar-actions">
+      <button type="button" class="btn-tool active" id="btnBillboard" onclick="setMode('billboard')">Master KV Ngang (16:9 / OOH)</button>
+      <button type="button" class="btn-tool" id="btnPortrait" onclick="setMode('portrait')">Poster Dọc (4:5 / A3)</button>
+      <button type="button" class="btn-tool" onclick="window.print()">Xuất PDF / In 300 DPI</button>
+      <a href="./index.html" class="btn-tool">← Xem Landing Page Chiến Dịch</a>
+    </div>
+  </div>
+
+  <main class="poster-stage">
+    <!-- Default opens in 16:9 Horizontal Master KV ("khổ kiểu này") with 1-click toggle to 4:5 Portrait -->
+    <article class="poster mode-billboard" id="posterCanvas" aria-label="Key Visual Chiến dịch Viettel Khơi Mạch Từ Tim Bật Sức Mạnh Việt">
+      <!-- Dedicated Aspect-Ratio Artworks: Zero Subject-Behind-Text Collision -->
+      <div class="poster-art">
+        <img class="art-wide" src="./assets/key-visual-art.jpg" alt="Vi mạch 5G và nhịp đập trái tim tỏa sợi quang đỏ vàng trên bầu trời Việt Nam (bố cục ngang 16:9)" />
+        <img class="art-portrait" src="./assets/key-visual-portrait.jpg" alt="Vi mạch 5G và sóng nhịp tim đặt tại điểm vàng góc trên phải với vùng khoảng âm tối sâu phía dưới (bố cục dọc 4:5)" />
+      </div>
+
+      <!-- Directional Multi-Stop Luminance Scrim -->
+      <div class="luminance-scrim" aria-hidden="true"></div>
+
+      <!-- Anti-Banding Film Grain Overlay (4% Opacity) -->
+      <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.04;pointer-events:none;z-index:-1;" aria-hidden="true">
+        <filter id="posterNoise">
+          <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="3" stitchTiles="stitch" />
+        </filter>
+        <rect width="100%" height="100%" filter="url(#posterNoise)" />
+      </svg>
+
+      <!-- Architectural Safe Frame & Corner Registration Marks -->
+      <div class="poster-frame" aria-hidden="true"></div>
+      <span class="corner-mark tl" aria-hidden="true"></span>
+      <span class="corner-mark tr" aria-hidden="true"></span>
+      <span class="corner-mark bl" aria-hidden="true"></span>
+      <span class="corner-mark br" aria-hidden="true"></span>
+
+      <!-- Exact Coordinate Content Layers -->
+      <div class="poster-grid">
+        <!-- Coordinate Zone 1: Top Header Spine -->
+        <header class="poster-top">
+          <div class="brand-lockup">
+            <svg class="brand-logo" viewBox="0 0 210 52" fill="none" role="img" aria-label="Viettel">
+              <rect x="2" y="6" width="38" height="34" rx="11" fill="#EE0033"/>
+              <path d="M14 40L10 48L22 40H14Z" fill="#EE0033"/>
+              <path d="M9 23H14.5L17.5 15L22 31L25.5 20L28 23H33" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="50" y="34" fill="#F8FAFC" font-family="'Be Vietnam Pro', sans-serif" font-size="33" font-weight="800" letter-spacing="-0.04em">viettel</text>
+            </svg>
+            <span class="brand-divider" aria-hidden="true"></span>
+            <span class="brand-ethos">Technology with Heart</span>
+          </div>
+
+          <div class="poster-year-tag">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            CHỦ ĐỀ NĂM · 5G &amp; AI
+          </div>
+        </header>
+
+        <!-- Coordinate Zone 2: Protected Negative-Space Typography Lockup -->
+        <section class="poster-hero">
+          <div class="kicker">Công nghệ từ trái tim · Theo cách của bạn</div>
+
+          <!-- 4-beat / 4-beat Symmetric Vietnamese Couplet — Explicit Semantic Line Breaks -->
+          <h1 class="poster-headline">
+            <span class="headline-line">KHƠI MẠCH TỪ TIM</span>
+            <span class="headline-line headline-accent">BẬT SỨC MẠNH VIỆT</span>
+          </h1>
+
+          <!-- Semantic Clause Line-Breaking: Zero Split Compound Words -->
+          <p class="poster-subheadline">
+            <span class="sub-phrase">Khi mỗi vi mạch 5G &amp; AI đều mang nhịp đập vị nhân sinh,</span>
+            <span class="sub-phrase">công nghệ đỉnh cao hóa sức mạnh trong tay mọi người Việt.</span>
+          </p>
+        </section>
+
+        <!-- Coordinate Zone 3: Unified Bottom Architectural Dock -->
+        <div class="poster-bottom-dock">
+          <div class="pillars-strip">
+            <div class="pillar-chip">
+              <strong>01 · Mạch Kết Nối</strong>
+              <span>Hạ tầng 5G toàn trình<br /><span class="phrase-nowrap">phủ khắp 63 tỉnh thành</span></span>
+            </div>
+            <div class="pillar-chip">
+              <strong>02 · Mạch Trí Tuệ</strong>
+              <span>Hệ sinh thái Human AI<br /><span class="phrase-nowrap">thấu hiểu tiếng Việt</span></span>
+            </div>
+            <div class="pillar-chip">
+              <strong>03 · Mạch Tự Chủ</strong>
+              <span>Vi mạch bán dẫn lõi<br /><span class="phrase-nowrap">từ trí tuệ kỹ sư Việt</span></span>
+            </div>
+          </div>
+
+          <footer class="poster-footer">
+            <div class="footer-meta">
+              <div class="meta-item">
+                <small>Tầm vóc</small>
+                <strong>Tập đoàn Công nghệ Cao Toàn cầu</strong>
+              </div>
+              <div class="meta-item">
+                <small>Trụ cột lõi</small>
+                <strong>5G · AI · Bán dẫn · An ninh mạng</strong>
+              </div>
+            </div>
+
+            <div class="footer-cta-box">
+              <div class="poster-cta-label">
+                <span class="poster-cta-pill">Chạm mạch số Viettel</span>
+                <span class="poster-url">viettel.vn/khoi-mach-so</span>
+              </div>
+              <div class="qr-box" aria-label="Mã QR truy cập viettel.vn/khoi-mach-so">
+                <svg viewBox="0 0 36 36" width="100%" height="100%" fill="#070B14" aria-hidden="true">
+                  <path d="M2 2h10v10H2V2zm2 2v6h6V4H4zm2 2h2v2H6V6zm18-4h10v10H24V2zm2 2v6h6V4h-6zm2 2h2v2h-2V6zM2 24h10v10H2V24zm2 2v6h6v-6H4zm2 2h2v2H6v-2zm10-24h2v4h-2V4zm4 2h2v4h-2V6zm-4 6h4v2h-4v-2zm-14 4h4v2H2v-2zm6 0h6v2H8v-2zm8-2h4v4h-4v-4zm6 2h4v2h-4v-2zm6 0h6v2h-6v-2zM14 22h4v4h-4v-4zm6 2h6v2h-6v-2zm8-2h6v4h-6v-4zM14 28h2v6h-2v-6zm4 2h4v4h-4v-4zm6-2h4v6h-4v-6zm6 2h4v4h-4v-4z"/>
+                  <rect x="15" y="15" width="6" height="6" rx="1.5" fill="#EE0033"/>
+                </svg>
+              </div>
+            </div>
+          </footer>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    function setMode(mode) {
+      const canvas = document.getElementById('posterCanvas');
+      const btnP = document.getElementById('btnPortrait');
+      const btnB = document.getElementById('btnBillboard');
+      if (mode === 'portrait') {
+        canvas.classList.remove('mode-billboard');
+        canvas.classList.add('mode-portrait');
+        btnP.classList.add('active');
+        btnB.classList.remove('active');
+      } else {
+        canvas.classList.remove('mode-portrait');
+        canvas.classList.add('mode-billboard');
+        btnB.classList.add('active');
+        btnP.classList.remove('active');
+      }
+    }
+  </script>
+</body>
+</html>
