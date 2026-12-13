@@ -349,16 +349,18 @@
     }
 
     /* ZONE 2: Meaningful Typography Lockup — Protected Coordinate Pocket */
-    /* In 16:9: Left Golden-Section Column X ∈ [4.8%, 48.5%], Optical Center Y ≈ 45% (ZERO overlap with Chip at X=74%) */
+    /* In 16:9: Left Golden-Section Column X ∈ [4.8%, 50%], Optical Center Y ≈ 45% (ZERO overlap with Chip at X=74%) */
     .poster.mode-billboard .poster-hero {
-      width: 46.5%;
+      width: 48%;
+      overflow: visible;
       margin-top: auto;
       margin-bottom: auto;
     }
 
-    /* In 4:5: Lower Negative-Space Pocket Y ∈ [54%, 84%], X ∈ [5.6%, 92%] (ZERO overlap with Chip at Y=30%) */
+    /* In 4:5: Lower Negative-Space Pocket Y ∈ [54%, 84%], X ∈ [5.6%, 94%] (ZERO overlap with Chip at Y=30%) */
     .poster.mode-portrait .poster-hero {
-      width: 92%;
+      width: 93%;
+      overflow: visible;
       margin-top: auto;
       margin-bottom: 2.6cqw;
     }
@@ -399,22 +401,28 @@
       font-family: var(--font-heading);
       font-weight: 900;
       line-height: 1.17;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.02em;
       text-transform: uppercase;
       color: var(--text-ivory);
+      overflow: visible;
     }
 
     .poster.mode-billboard .poster-headline {
-      font-size: 4.15cqw;
+      font-size: 3.92cqw;
     }
 
     .poster.mode-portrait .poster-headline {
-      font-size: 6.75cqw;
+      font-size: 6.5cqw;
     }
 
     .headline-line {
       display: block;
+      width: fit-content;
       white-space: nowrap;
+      /* Optical overhang buffer prevents background-clip:text + filter from ever clipping terminal crossbars (T, V, Y) or Vietnamese diacritics */
+      padding-inline-end: 0.14em;
+      padding-block: 0.08em;
+      margin-block: -0.08em;
     }
 
     /* Mud-Free OKLab Bridged Gradient (Crimson -> Coral Bridge -> Warm Gold) */
