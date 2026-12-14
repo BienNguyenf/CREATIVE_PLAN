@@ -348,6 +348,25 @@
       box-shadow: 0 0 10px var(--crimson-spark);
     }
 
+    @media (prefers-reduced-motion: no-preference) {
+      .pulse-dot {
+        animation: posterPulse 1.6s ease-in-out infinite;
+      }
+      .poster-art img {
+        animation: subtleBreathe 12s ease-in-out infinite alternate;
+      }
+    }
+
+    @keyframes posterPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.55); opacity: 0.65; }
+    }
+
+    @keyframes subtleBreathe {
+      0% { filter: brightness(1) saturate(1); }
+      100% { filter: brightness(1.07) saturate(1.08); }
+    }
+
     /* ZONE 2: Meaningful Typography Lockup — Protected Coordinate Pocket */
     /* In 16:9: Left Golden-Section Column X ∈ [4.8%, 50%], Optical Center Y ≈ 45% (ZERO overlap with Chip at X=74%) */
     .poster.mode-billboard .poster-hero {
@@ -618,8 +637,10 @@
     <div class="toolbar-actions">
       <button type="button" class="btn-tool active" id="btnBillboard" onclick="setMode('billboard')">Master KV Ngang (16:9 / OOH)</button>
       <button type="button" class="btn-tool" id="btnPortrait" onclick="setMode('portrait')">Poster Dọc (4:5 / A3)</button>
+      <a href="./film/index.html" class="btn-tool">▶ Phim Kinetic 25s</a>
+      <a href="./motion-loop.html" class="btn-tool">∞ Motion Loop &amp; Xuất Video</a>
       <button type="button" class="btn-tool" onclick="window.print()">Xuất PDF / In 300 DPI</button>
-      <a href="./index.html" class="btn-tool">← Xem Landing Page Chiến Dịch</a>
+      <a href="./index.html" class="btn-tool">← Landing Page</a>
     </div>
   </div>
 

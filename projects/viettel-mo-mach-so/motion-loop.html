@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scenario Motion Loops &amp; Xuất Video HD — Viettel: Khơi Mạch Từ Tim</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-studio: #04060B;
+      --panel: rgba(11, 17, 30, 0.9);
+      --crimson: #C8002B;
+      --crimson-bright: #EE0033;
+      --amber: #FBBF24;
+      --text: #F8FAFC;
+      --muted: rgba(203, 213, 225, 0.72);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      background: radial-gradient(circle at 50% 0%, #10182B 0%, var(--bg-studio) 75%);
+      color: var(--text);
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      padding: 14px 14px 20px;
+      gap: 12px;
+    }
+
+    .studio-header, .studio-dock {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 11px 16px;
+      background: var(--panel);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-top-color: rgba(255, 255, 255, 0.18);
+      border-radius: 13px;
+      backdrop-filter: blur(14px);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(238, 0, 51, 0.18);
+      border: 1px solid rgba(238, 0, 51, 0.45);
+      color: #FF859D;
+      white-space: nowrap;
+    }
+
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .group-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-right: 2px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .btn:hover, .btn:focus-visible {
+      background: rgba(255, 255, 255, 0.14);
+      outline: 2px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    .btn.active {
+      background: var(--crimson);
+      border-color: var(--crimson-bright);
+      box-shadow: 0 6px 18px rgba(200, 0, 43, 0.34);
+    }
+
+    .btn-export {
+      background: linear-gradient(92deg, #C8002B 0%, #EE0033 100%);
+      border-color: #FF4D6D;
+      font-weight: 700;
+      box-shadow: 0 8px 22px rgba(238, 0, 51, 0.36);
+    }
+
+    .btn-export:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .canvas-stage {
+      flex: 1;
+      min-height: 320px;
+      display: grid;
+      place-items: center;
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    canvas#out {
+      display: block;
+      max-width: 100%;
+      max-height: calc(100vh - 190px);
+      width: auto;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 30px 84px rgba(0, 0, 0, 0.82), 0 0 0 1px rgba(255, 255, 255, 0.12);
+    }
+
+    .loop-readout {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <header class="studio-header">
+    <div class="header-left">
+      <span class="badge">Scenario Motion Loops · 12s Seamless</span>
+      <span>Studio Chuyển Động &amp; Xuất Video — <strong>Viettel: Khơi Mạch Từ Tim</strong></span>
+    </div>
+    <nav class="control-group" aria-label="Điều hướng chiến dịch">
+      <a href="./film/index.html" class="btn">▶ Xem Phim Kinetic 25s</a>
+      <a href="./poster.html" class="btn">Poster Key Visual</a>
+      <a href="./index.html" class="btn">← Landing Page</a>
+    </nav>
+  </header>
+
+  <main class="canvas-stage">
+    <canvas id="out" width="1920" height="1080" aria-label="Hoạt họa Motion Loop 12 giây chiến dịch Viettel Khơi Mạch Từ Tim Bật Sức Mạnh Việt"></canvas>
+  </main>
+
+  <footer class="studio-dock">
+    <div class="control-group" role="group" aria-label="Chọn cảnh hoạt họa">
+      <span class="group-label">Cảnh:</span>
+      <button type="button" class="btn active" data-tile="viettel.heartbeat-silicon">01 · Mạch Tim &amp; Chip 5G</button>
+      <button type="button" class="btn" data-tile="viettel.horizon-terrain">02 · Sóng 63 Tỉnh Thành</button>
+      <button type="button" class="btn" data-tile="viettel.neural-orbit">03 · Vòng Xung Human AI</button>
+    </div>
+
+    <div class="control-group" role="group" aria-label="Chọn tông màu và tỷ lệ">
+      <span class="group-label">Tông:</span>
+      <button type="button" class="btn active" data-tone="dark">Tối Obsidian</button>
+      <button type="button" class="btn" data-tone="accent">Đỏ Viettel</button>
+      <button type="button" class="btn" data-tone="light">Sáng Editorial</button>
+
+      <span class="group-label" style="margin-left:6px;">Khổ:</span>
+      <button type="button" class="btn active" data-ratio="16:9">16:9 HD</button>
+      <button type="button" class="btn" data-ratio="9:16">9:16 Reels</button>
+      <button type="button" class="btn" data-ratio="4:5">4:5 Social</button>
+    </div>
+
+    <div class="control-group">
+      <button type="button" class="btn active" id="btnOverlayToggle">Chữ KV: Bật</button>
+      <button type="button" class="btn btn-export" id="btnExport">⏺ Xuất Video .WEBM (12s)</button>
+      <span class="loop-readout" id="loopClock">00.0s / 12.0s · SEAMLESS</span>
+    </div>
+  </footer>
+
+  <script>
+    // Built on Scenario Labs' scenario-motion-loops engine (loop-template.html).
+    // Every period divides LOOP = 12s (1, 1.5, 2, 3, 4, 6, 12) so frame(12.0s) === frame(0.0s) identically.
+    const LOOP = 12;
+    const BRAND = {
+      accent: '#EE0033', // Viettel Signal Red
+      warm: '#FBBF24',   // Optical Amber Highlight
+      coral: '#FF5E3A',  // OKLab Analogous Bridge
+      ink: '#070B14',    // Cool Obsidian Ink
+      paper: '#F8FAFC',  // Luminous Ivory
+      card: '#070B14',   // Dark Canvas Ground
+    };
+
+    (function () {
+      const TAU = Math.PI * 2;
+      const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+      const lerp = (a, b, k) => a + (b - a) * k;
+      const fract = (x) => x - Math.floor(x);
+      const smoothstep = (a, b, x) => {
+        const k = clamp((x - a) / (b - a));
+        return k * k * (3 - 2 * k);
+      };
+      const phase = (t, period = LOOP, offset = 0) => fract((t + offset) / period);
+      const hash = (n) => {
+        const s = Math.sin(n * 127.1 + 311.7) * 43758.5453123;
+        return s - Math.floor(s);
+      };
+      const rand = (i, salt = 0) => hash(i * 12.9898 + salt * 78.233 + 0.5);
+      const loopNoise = (t, seed = 0, period = LOOP, octaves = 2) => {
+        let v = 0, amp = 1, norm = 0;
+        for (let o = 0; o < octaves; o++) {
+          v += amp * Math.sin(TAU * (o + 1) * (t / period) + rand(seed + o, 1) * TAU);
+          norm += amp;
+          amp *= 0.5;
+        }
+        return v / norm;
+      };
+      const hexToRgb = (c) => {
+        if (c.startsWith('rgb')) {
+          return c.slice(c.indexOf('(') + 1, c.indexOf(')')).split(',').slice(0, 3).map((v) => Math.round(parseFloat(v)));
+        }
+        let h = c.replace('#', '');
+        if (h.length === 3) h = h.split('').map((x) => x + x).join('');
+        const n = parseInt(h, 16);
+        return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+      };
+      const rgba = (c, a = 1) => {
+        const [r, g, b] = hexToRgb(c);
+        return `rgba(${r},${g},${b},${clamp(a)})`;
+      };
+      const mixColor = (c1, c2, k) => {
+        const a = hexToRgb(c1), b = hexToRgb(c2);
+        const m = a.map((v, i) => Math.round(lerp(v, b[i], clamp(k))));
+        return `rgb(${m[0]},${m[1]},${m[2]})`;
+      };
+      const proj = (x, y, z, f, cx, cy) => [cx + (f * x) / z, cy - (f * y) / z, f / z];
+      const rotX = ([x, y, z], a) => [x, y * Math.cos(a) - z * Math.sin(a), y * Math.sin(a) + z * Math.cos(a)];
+      const rotY = ([x, y, z], a) => [x * Math.cos(a) + z * Math.sin(a), y, -x * Math.sin(a) + z * Math.cos(a)];
+      const rotZ = ([x, y, z], a) => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a), z];
+
+      window.M = { TAU, clamp, lerp, fract, smoothstep, phase, rand, loopNoise, rgba, mixColor, proj, rotX, rotY, rotZ };
+      window.TILES = {};
+      window.tile = (id, def) => { window.TILES[id] = Object.assign({ id }, def); };
+    })();
+
+    function palette(tone) {
+      const { accent: A, warm, coral, ink, paper, card } = BRAND;
+      if (tone === 'accent') {
+        return { tone, bg: '#B80028', fg: paper, fg2: warm, spark: warm, bridge: '#FFD166', mid: M.mixColor('#B80028', ink, 0.38), paper, ink, accent: A };
+      }
+      if (tone === 'light') {
+        return { tone, bg: '#F7F5F0', fg: A, fg2: ink, spark: '#C8002B', bridge: coral, mid: M.mixColor('#F7F5F0', ink, 0.16), paper, ink, accent: A };
+      }
+      return { tone, bg: card, fg: A, fg2: paper, spark: warm, bridge: coral, mid: M.mixColor(card, A, 0.34), paper, ink, accent: A };
+    }
+
+    // ECG Heartbeat waveform function (periodic on [-0.5, 0.5])
+    function ecgWave(xNorm) {
+      const d1 = (xNorm + 0.14) / 0.045;
+      const pWave = 0.18 * Math.exp(-d1 * d1);
+      const dQ = (xNorm + 0.045) / 0.018;
+      const qDip = -0.28 * Math.exp(-dQ * dQ);
+      const dR = xNorm / 0.022;
+      const rPeak = 1.0 * Math.exp(-dR * dR);
+      const dS = (xNorm - 0.042) / 0.02;
+      const sDip = -0.42 * Math.exp(-dS * dS);
+      const dT = (xNorm - 0.15) / 0.055;
+      const tWave = 0.28 * Math.exp(-dT * dT);
+      return pWave + qDip + rPeak + sDip + tWave;
+    }
+
+    // TILE 1: Mạch Tim & Vi Mạch 5G (3D Optical Grid + Floating Silicon Chip + Traveling ECG Heartbeat Filaments)
+    tile('viettel.heartbeat-silicon', {
+      draw(ctx, w, h, t, P, showOverlay) {
+        const { TAU, clamp, phase, rgba, smoothstep, proj, rotX, rotY, rotZ, mixColor, loopNoise } = M;
+        const u = h / 100;
+        const isWide = w > h * 1.2;
+        // Shift focal sculpture to right Golden Section (71% X) when wide overlay copy is active so 0% text collision occurs!
+        const cx = showOverlay ? (isWide ? w * 0.71 : w * 0.56) : w * 0.5;
+        const cy = showOverlay ? (isWide ? h * 0.49 : h * 0.32) : h * 0.49;
+        const f = h * 0.58;
+
+        // 1. Ambient radial light bloom behind chip
+        const bloom = ctx.createRadialGradient(cx, cy, 0, cx, cy, 46 * u);
+        bloom.addColorStop(0, rgba(P.fg, P.tone === 'light' ? 0.16 : 0.28));
+        bloom.addColorStop(0.45, rgba(P.bridge, P.tone === 'light' ? 0.06 : 0.11));
+        bloom.addColorStop(1, rgba(P.bg, 0));
+        ctx.fillStyle = bloom;
+        ctx.fillRect(0, 0, w, h);
+
+        // 2. Seamless 3D perspective 5G optical floor streaming toward viewer (1 row per 1.5s = 8 rows per 12s loop)
+        const pFloor = phase(t, 1.5);
+        const zNear = 0.45, zFar = 22;
+        const horizonY = isWide ? h * 0.62 : h * 0.46;
+        for (let k = 0; k < 44; k++) {
+          const z = k + 1 - pFloor;
+          if (z < zNear || z > zFar) continue;
+          const y = horizonY + (f * 0.85) / z;
+          if (y > h + 2 * u) continue;
+          const alpha = (1 - smoothstep(2.5, 14, z)) * clamp((z - zNear) * 2.4) * 0.34;
+          ctx.strokeStyle = rgba(P.fg, alpha);
+          ctx.lineWidth = Math.max(0.08 * u, (0.42 * u) / Math.sqrt(z));
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+          ctx.stroke();
+        }
+        for (let i = -14; i <= 14; i++) {
+          const [x0, y0] = proj(i * 0.75, -0.85, zNear, f, cx, horizonY);
+          const [x1, y1] = proj(i * 0.75, -0.85, 16, f, cx, horizonY);
+          const grad = ctx.createLinearGradient(x1, y1, x0, y0);
+          grad.addColorStop(0, rgba(P.fg, 0));
+          grad.addColorStop(0.6, rgba(P.fg, 0.22));
+          grad.addColorStop(1, rgba(P.spark, 0.38));
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 0.13 * u;
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x0, y0);
+          ctx.stroke();
+        }
+
+        // 3. Multi-filament glowing ECG Heartbeat Pulse sweeping seamlessly every 3s (4 pulses per 12s loop)
+        const pulsePhase = phase(t, 3);
+        const waveSpan = isWide ? w * 0.56 : w * 0.84;
+        const waveLeft = cx - waveSpan * 0.54;
+        for (let strand = 0; strand < 5; strand++) {
+          const strandOff = (strand - 2) * 0.75 * u;
+          const amp = (13.5 - Math.abs(strand - 2) * 1.8) * u;
+          const col = strand === 2 ? P.spark : (strand % 2 === 0 ? P.fg : P.bridge);
+          ctx.strokeStyle = rgba(col, strand === 2 ? 0.95 : 0.52);
+          ctx.lineWidth = (strand === 2 ? 0.44 : 0.22) * u;
+          ctx.beginPath();
+          const steps = 150;
+          for (let s = 0; s <= steps; s++) {
+            const uX = s / steps;
+            const px = waveLeft + uX * waveSpan;
+            const env = Math.sin(Math.PI * uX);
+            const travelingCenter = uX - (pulsePhase * 1.4 - 0.2);
+            const ecg = ecgWave(travelingCenter) + 0.38 * ecgWave(uX - 0.34);
+            const harmonic = Math.sin(TAU * phase(t, 6) + uX * 7 + strand * 0.6) * 1.1 * u * env;
+            const py = cy - ecg * amp * env + harmonic + strandOff * env;
+            s === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+        }
+
+        // 4. Floating 3D 5G DFE Semiconductor Microchip Core (breathing on 6s period, subtle tilt on 12s period)
+        const tiltX = -0.48 + 0.08 * Math.sin(TAU * phase(t, 6));
+        const tiltY = 0.36 + 0.14 * Math.sin(TAU * phase(t, 12));
+        const tiltZ = -0.22 + 0.05 * Math.cos(TAU * phase(t, 6));
+        const chipR = (isWide ? 9.5 : 8.2) * u;
+        const transformPt = (pt) => {
+          let p = rotZ(pt, tiltZ);
+          p = rotX(p, tiltX);
+          p = rotY(p, tiltY);
+          return [cx + p[0] * chipR, cy + p[1] * chipR];
+        };
+
+        // Silicon substrate square + pins
+        const corners = [[-1, -1, 0], [1, -1, 0], [1, 1, 0], [-1, 1, 0]].map(transformPt);
+        ctx.fillStyle = P.tone === 'light' ? '#141B2D' : '#0D1424';
+        ctx.strokeStyle = rgba(P.fg2, 0.72);
+        ctx.lineWidth = 0.26 * u;
+        ctx.beginPath();
+        corners.forEach(([x, y], idx) => (idx ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Glowing gold/crimson pins along 4 sides of the 5G chip
+        for (let pIdx = -3; pIdx <= 3; pIdx++) {
+          const pos = pIdx * 0.24;
+          const glowK = 0.5 + 0.5 * Math.sin(TAU * phase(t, 2, pIdx * 0.15));
+          ctx.strokeStyle = mixColor(P.fg, P.spark, glowK);
+          ctx.lineWidth = 0.22 * u;
+          for (const [ax, ay, bx, by] of [
+            [pos, -1.02, pos, -1.24],
+            [pos, 1.02, pos, 1.24],
+            [-1.02, pos, -1.24, pos],
+            [1.02, pos, 1.24, pos],
+          ]) {
+            const p0 = transformPt([ax, ay, 0]);
+            const p1 = transformPt([bx, by, 0]);
+            ctx.beginPath();
+            ctx.moveTo(p0[0], p0[1]);
+            ctx.lineTo(p1[0], p1[1]);
+            ctx.stroke();
+          }
+        }
+
+        // Inner 5G DFE die core with pulsing specular rim
+        const inner = [[-0.56, -0.56, 0.06], [0.56, -0.56, 0.06], [0.56, 0.56, 0.06], [-0.56, 0.56, 0.06]].map(transformPt);
+        ctx.fillStyle = P.tone === 'accent' ? '#070B14' : mixColor('#151F36', P.fg, 0.22 + 0.15 * Math.sin(TAU * phase(t, 3)));
+        ctx.strokeStyle = P.spark;
+        ctx.lineWidth = 0.22 * u;
+        ctx.beginPath();
+        inner.forEach(([x, y], idx) => (idx ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Orbiting data photons (12s seamless orbit)
+        for (let m = 0; m < 18; m++) {
+          const ang = TAU * phase(t, 6, m * 0.33) * (m % 2 ? 1 : -1);
+          const rad = (1.45 + 0.65 * M.rand(m, 3)) * chipR;
+          const px = cx + Math.cos(ang) * rad;
+          const py = cy + Math.sin(ang) * rad * 0.52 + loopNoise(t, m, 6) * 2 * u;
+          const rDot = (0.22 + 0.26 * M.rand(m, 5)) * u;
+          ctx.fillStyle = m % 3 === 0 ? P.spark : P.fg;
+          ctx.beginPath();
+          ctx.arc(px, py, rDot, 0, TAU);
+          ctx.fill();
+        }
+      },
+    });
+
+    // TILE 2: Sóng Hạ Tầng 63 Tỉnh Thành (Hidden-Line 3D Ridgelines per loop-craft.md + Signal Beacons)
+    tile('viettel.horizon-terrain', {
+      draw(ctx, w, h, t, P, showOverlay) {
+        const { TAU, phase, rgba, mixColor, smoothstep } = M;
+        const u = h / 100;
+        const rows = 26;
+        const pFlow = phase(t, 2); // 1 ridge step every 2s = 6 steps per 12s loop
+        const baseTop = showOverlay && w <= h * 1.2 ? h * 0.14 : h * 0.26;
+        const spanH = showOverlay && w <= h * 1.2 ? h * 0.42 : h * 0.66;
+
+        // Draw far to near with hidden-line occlusion (fill below ridge with P.bg before stroking!)
+        for (let r = 0; r < rows; r++) {
+          const depth = (r + pFlow) / rows; // 0 far -> 1 near
+          const yBase = baseTop + Math.pow(depth, 1.55) * spanH;
+          const amp = (2.2 + 8.5 * (1 - depth)) * u;
+          const pts = [];
+          const cols = 72;
+          for (let c = 0; c <= cols; c++) {
+            const xn = c / cols;
+            const px = xn * w;
+            const ridge =
+              Math.sin(xn * 7 + (r - pFlow) * 0.55 + TAU * phase(t, 12)) * 0.55 +
+              Math.cos(xn * 13 - TAU * phase(t, 6)) * 0.3 +
+              ecgWave(xn - (0.68 + 0.12 * Math.sin(TAU * phase(t, 6)))) * 0.95;
+            const py = yBase - ridge * amp;
+            pts.push([px, py]);
+          }
+
+          ctx.fillStyle = P.bg;
+          ctx.beginPath();
+          ctx.moveTo(0, h);
+          pts.forEach(([px, py]) => ctx.lineTo(px, py));
+          ctx.lineTo(w, h);
+          ctx.closePath();
+          ctx.fill();
+
+          const col = mixColor(P.fg, P.spark, smoothstep(0.2, 0.95, depth));
+          ctx.strokeStyle = rgba(col, 0.22 + 0.72 * depth);
+          ctx.lineWidth = (0.14 + 0.26 * depth) * u;
+          ctx.beginPath();
+          pts.forEach(([px, py], i) => (i ? ctx.lineTo(px, py) : ctx.moveTo(px, py)));
+          ctx.stroke();
+        }
+      },
+    });
+
+    // TILE 3: Vòng Xung Trí Tuệ Human AI (3D Concentric Neural Fiber Rings)
+    tile('viettel.neural-orbit', {
+      draw(ctx, w, h, t, P, showOverlay) {
+        const { TAU, phase, rgba, rotX, rotY, mixColor } = M;
+        const u = h / 100;
+        const isWide = w > h * 1.2;
+        const cx = showOverlay ? (isWide ? w * 0.71 : w * 0.55) : w * 0.5;
+        const cy = showOverlay ? (isWide ? h * 0.49 : h * 0.32) : h * 0.49;
+        const baseR = (isWide ? 27 : 22) * u;
+
+        const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, baseR * 1.45);
+        glow.addColorStop(0, rgba(P.fg, 0.25));
+        glow.addColorStop(1, rgba(P.bg, 0));
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, w, h);
+
+        for (let ring = 0; ring < 5; ring++) {
+          const rad = baseR * (0.42 + ring * 0.16);
+          const aX = TAU * phase(t, 12, ring * 0.8) * (ring % 2 ? 1 : -1);
+          const aY = TAU * phase(t, 6, ring * 0.4);
+          const segs = 84;
+          ctx.lineWidth = (0.34 - ring * 0.03) * u;
+          for (let s = 0; s < segs; s++) {
+            const th0 = (s / segs) * TAU;
+            const th1 = ((s + 1) / segs) * TAU;
+            let p0 = rotY(rotX([Math.cos(th0), Math.sin(th0), 0], aX), aY);
+            let p1 = rotY(rotX([Math.cos(th1), Math.sin(th1), 0], aX), aY);
+            const depthAlpha = 0.25 + 0.75 * ((p0[2] + 1) * 0.5);
+            ctx.strokeStyle = rgba(ring % 2 === 0 ? P.fg : P.spark, depthAlpha);
+            ctx.beginPath();
+            ctx.moveTo(cx + p0[0] * rad, cy + p0[1] * rad);
+            ctx.lineTo(cx + p1[0] * rad, cy + p1[1] * rad);
+            ctx.stroke();
+          }
+        }
+
+        // Core heartbeat pulse sphere
+        const beat = 1 + 0.12 * Math.pow(Math.max(0, Math.sin(TAU * phase(t, 1.5))), 4);
+        ctx.fillStyle = mixColor(P.fg, P.spark, 0.45);
+        ctx.beginPath();
+        ctx.arc(cx, cy, 3.6 * u * beat, 0, TAU);
+        ctx.fill();
+      },
+    });
+
+    // Gate 1-4 Compliant Motion Poster Typography & Safe Frame Overlay on Canvas
+    function drawMotionPosterOverlay(ctx, w, h, t, P) {
+      const { rgba } = M;
+      const u = h / 100;
+      const isWide = w > h * 1.2;
+      const isLight = P.tone === 'light';
+      const primaryText = isLight ? '#090D16' : '#F8FAFC';
+      const subText = isLight ? 'rgba(15, 23, 42, 0.82)' : 'rgba(241, 245, 249, 0.85)';
+
+      // 1. Directional Luminance Scrim protecting typography pocket
+      if (isWide) {
+        const scrim = ctx.createLinearGradient(0, 0, w * 0.62, 0);
+        scrim.addColorStop(0, rgba(P.bg, 0.94));
+        scrim.addColorStop(0.68, rgba(P.bg, 0.82));
+        scrim.addColorStop(1, rgba(P.bg, 0));
+        ctx.fillStyle = scrim;
+        ctx.fillRect(0, 0, w * 0.62, h);
+      } else {
+        const scrim = ctx.createLinearGradient(0, h * 0.44, 0, h);
+        scrim.addColorStop(0, rgba(P.bg, 0));
+        scrim.addColorStop(0.24, rgba(P.bg, 0.88));
+        scrim.addColorStop(1, rgba(P.bg, 0.97));
+        ctx.fillStyle = scrim;
+        ctx.fillRect(0, h * 0.44, w, h * 0.56);
+      }
+
+      // 2. Corner Registration Brackets inside Safe Margin
+      const padX = w * 0.052;
+      const padY = h * 0.055;
+      const bLen = Math.min(w, h) * 0.024;
+      ctx.strokeStyle = P.tone === 'accent' ? '#FBBF24' : '#EE0033';
+      ctx.lineWidth = Math.max(2, 0.22 * u);
+      const corners = [
+        [padX, padY + bLen, padX, padY, padX + bLen, padY],
+        [w - padX - bLen, padY, w - padX, padY, w - padX, padY + bLen],
+        [padX, h - padY - bLen, padX, h - padY, padX + bLen, h - padY],
+        [w - padX - bLen, h - padY, w - padX, h - padY, w - padX, h - padY - bLen],
+      ];
+      corners.forEach(([x0, y0, x1, y1, x2, y2]) => {
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        ctx.lineTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+      });
+
+      // 3. Top Viettel Brand Lockup
+      const logoX = padX + 1.4 * u;
+      const logoY = padY + 2.2 * u;
+      const boxH = isWide ? 3.8 * u : 3.0 * u;
+      ctx.fillStyle = P.tone === 'accent' ? '#070B14' : '#EE0033';
+      ctx.beginPath();
+      ctx.roundRect(logoX, logoY, boxH * 1.12, boxH, boxH * 0.3);
+      ctx.fill();
+
+      // Mini pulse inside mark
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = boxH * 0.08;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      const my = logoY + boxH * 0.52;
+      ctx.moveTo(logoX + boxH * 0.2, my);
+      ctx.lineTo(logoX + boxH * 0.36, my);
+      ctx.lineTo(logoX + boxH * 0.46, my - boxH * 0.24);
+      ctx.lineTo(logoX + boxH * 0.6, my + boxH * 0.26);
+      ctx.lineTo(logoX + boxH * 0.72, my - boxH * 0.1);
+      ctx.lineTo(logoX + boxH * 0.92, my);
+      ctx.stroke();
+
+      ctx.fillStyle = primaryText;
+      ctx.font = `800 ${Math.round(boxH * 0.88)}px "Be Vietnam Pro", sans-serif`;
+      ctx.textBaseline = 'middle';
+      ctx.fillText('viettel', logoX + boxH * 1.38, logoY + boxH * 0.52);
+
+      // 4. Meaningful 4/4 Vietnamese Couplet in Protected Negative-Space Pocket
+      const textX = logoX;
+      const headSize = isWide ? Math.round(w * 0.041) : Math.round(w * 0.068);
+      const lineGap = headSize * 1.2;
+      const blockY = isWide ? h * 0.45 : h * 0.64;
+
+      // Kicker
+      ctx.fillStyle = P.tone === 'light' ? '#C8002B' : '#FBBF24';
+      ctx.font = `700 ${Math.round(headSize * 0.23)}px "JetBrains Mono", monospace`;
+      ctx.fillText('CÔNG NGHỆ TỪ TRÁI TIM · 5G & AI', textX, blockY - headSize * 0.78);
+
+      // Line 1: KHƠI MẠCH TỪ TIM
+      ctx.fillStyle = primaryText;
+      ctx.font = `900 ${headSize}px "Be Vietnam Pro", sans-serif`;
+      ctx.fillText('KHƠI MẠCH TỪ TIM', textX, blockY);
+
+      // Line 2: BẬT SỨC MẠNH VIỆT (Bridged Crimson -> Coral -> Amber gradient, full canvas width buffer so 'T' is 100% intact)
+      const line2 = 'BẬT SỨC MẠNH VIỆT';
+      const m2 = ctx.measureText(line2);
+      const g2 = ctx.createLinearGradient(textX, 0, textX + m2.width, 0);
+      if (P.tone === 'accent') {
+        g2.addColorStop(0, '#FFFFFF');
+        g2.addColorStop(0.5, '#FFE082');
+        g2.addColorStop(1, '#FBBF24');
+      } else if (P.tone === 'light') {
+        g2.addColorStop(0, '#9E0022');
+        g2.addColorStop(0.55, '#EE0033');
+        g2.addColorStop(1, '#D97706');
+      } else {
+        g2.addColorStop(0, '#FF244E');
+        g2.addColorStop(0.54, '#FF5E3A');
+        g2.addColorStop(1, '#FBBF24');
+      }
+      ctx.fillStyle = g2;
+      ctx.fillText(line2, textX, blockY + lineGap);
+
+      // 2-Line Semantic Subheadline
+      const subSize = Math.round(headSize * 0.29);
+      ctx.fillStyle = subText;
+      ctx.font = `400 ${subSize}px "Be Vietnam Pro", sans-serif`;
+      ctx.fillText('Khi mỗi vi mạch 5G & AI đều mang nhịp đập vị nhân sinh,', textX, blockY + lineGap + headSize * 0.88);
+      ctx.fillText('công nghệ đỉnh cao hóa sức mạnh trong tay mọi người Việt.', textX, blockY + lineGap + headSize * 0.88 + subSize * 1.55);
+    }
+
+    // Studio Runtime & 1-Click .WEBM Video Recorder
+    const canvas = document.getElementById('out');
+    const ctx = canvas.getContext('2d');
+    const clockEl = document.getElementById('loopClock');
+    const btnOverlay = document.getElementById('btnOverlayToggle');
+    const btnExport = document.getElementById('btnExport');
+
+    const params = new URLSearchParams(location.search);
+    let currentTile = params.get('tile') || 'viettel.heartbeat-silicon';
+    let currentTone = params.get('tone') || 'dark';
+    let currentRatio = params.get('ratio') || '16:9';
+    let showOverlay = params.get('overlay') !== '0';
+    const frozenT = params.has('t') ? parseFloat(params.get('t')) : null;
+
+    function applyRatio(r) {
+      currentRatio = r;
+      if (r === '9:16') { canvas.width = 1080; canvas.height = 1920; }
+      else if (r === '4:5') { canvas.width = 1080; canvas.height = 1350; }
+      else { canvas.width = 1920; canvas.height = 1080; }
+    }
+    applyRatio(currentRatio);
+
+    function renderFrame(tSec) {
+      const t = ((tSec % LOOP) + LOOP) % LOOP;
+      const P = palette(currentTone);
+      const w = canvas.width, h = canvas.height;
+      ctx.save();
+      ctx.fillStyle = P.bg;
+      ctx.fillRect(0, 0, w, h);
+      const tileDef = window.TILES[currentTile] || Object.values(window.TILES)[0];
+      tileDef.draw(ctx, w, h, t, P, showOverlay);
+      if (showOverlay) drawMotionPosterOverlay(ctx, w, h, t, P);
+      ctx.restore();
+      clockEl.textContent = `${t.toFixed(1).padStart(4, '0')}s / 12.0s · SEAMLESS`;
+    }
+
+    // Wire UI buttons
+    document.querySelectorAll('[data-tile]').forEach((b) => {
+      b.onclick = () => {
+        currentTile = b.dataset.tile;
+        document.querySelectorAll('[data-tile]').forEach((x) => x.classList.toggle('active', x === b));
+      };
+    });
+    document.querySelectorAll('[data-tone]').forEach((b) => {
+      b.onclick = () => {
+        currentTone = b.dataset.tone;
+        document.querySelectorAll('[data-tone]').forEach((x) => x.classList.toggle('active', x === b));
+      };
+    });
+    document.querySelectorAll('[data-ratio]').forEach((b) => {
+      b.onclick = () => {
+        applyRatio(b.dataset.ratio);
+        document.querySelectorAll('[data-ratio]').forEach((x) => x.classList.toggle('active', x === b));
+      };
+    });
+    btnOverlay.onclick = () => {
+      showOverlay = !showOverlay;
+      btnOverlay.classList.toggle('active', showOverlay);
+      btnOverlay.textContent = showOverlay ? 'Chữ KV: Bật' : 'Chữ KV: Tắt (Nền sạch)';
+    };
+
+    // Real-time playback loop
+    let startOrigin = performance.now();
+    let isExporting = false;
+
+    function tick(now) {
+      if (!isExporting) {
+        const t = frozenT !== null ? frozenT : ((now - startOrigin) / 1000) % LOOP;
+        renderFrame(t);
+      }
+      requestAnimationFrame(tick);
+    }
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => requestAnimationFrame(tick));
+    } else {
+      requestAnimationFrame(tick);
+    }
+
+    // 1-Click In-Browser Seamless 12s .WEBM Video Exporter
+    btnExport.onclick = async () => {
+      if (isExporting || typeof canvas.captureStream !== 'function' || typeof MediaRecorder === 'undefined') return;
+      isExporting = true;
+      btnExport.disabled = true;
+
+      const stream = canvas.captureStream(30);
+      const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
+        ? 'video/webm;codecs=vp9'
+        : 'video/webm';
+      const recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 12_000_000 });
+      const chunks = [];
+      recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+
+      const done = new Promise((resolve) => { recorder.onstop = resolve; });
+      const recStart = performance.now();
+      renderFrame(0);
+      recorder.start(200);
+
+      await new Promise((resolve) => {
+        function stepRec(now) {
+          const elapsed = (now - recStart) / 1000;
+          if (elapsed >= LOOP) {
+            renderFrame(0);
+            resolve();
+            return;
+          }
+          renderFrame(elapsed);
+          const pct = Math.min(99, Math.round((elapsed / LOOP) * 100));
+          btnExport.textContent = `⏺ Đang kết xuất Video... ${pct}%`;
+          requestAnimationFrame(stepRec);
+        }
+        requestAnimationFrame(stepRec);
+      });
+
+      recorder.stop();
+      await done;
+
+      const blob = new Blob(chunks, { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `viettel-${currentTile.split('.')[1]}-${currentRatio.replace(':', 'x')}-12s.webm`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+
+      btnExport.disabled = false;
+      btnExport.textContent = '✓ Đã tải Video .WEBM (Bấm để xuất lại)';
+      startOrigin = performance.now();
+      isExporting = false;
+    };
+  </script>
+</body>
+</html>

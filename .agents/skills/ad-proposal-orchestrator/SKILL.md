@@ -1,6 +1,7 @@
 ---
 name: ad-proposal-orchestrator
-description: "面向策略、创意、内容与品牌团队的广告提案执行总控 Skill。Use when the user provides an advertising, marketing, branding, ecommerce, social campaign, launch, or client brief and wants a proposal, pitch deck, campaign plan, workflow, or review. Diagnose the assignment, route dynamically across research, insight, creative, narrative, visual, and delivery review, execute available stages, preserve evidence and assumptions, validate each handoff, and continue to the requested deliverable unless a material blocker requires user input."
+description: >-
+  Use when turning a client advertising, marketing, campaign, or launch brief into an end-to-end research-backed strategy and pitch proposal.
 ---
 
 # 广告提案执行总控

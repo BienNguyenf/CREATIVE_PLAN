@@ -1,13 +1,7 @@
 ---
 name: motion-design
-description: >
-  UI animation and micro-interactions in CSS/JS: duration and easing tokens,
-  hover/press feedback, page and view transitions, scroll-driven reveals, loaders,
-  staggering, reduced-motion handling, and performance. Use for motion in web/app
-  interfaces (not video or animated image generation). Trigger phrases: "animation", "micro-interaction",
-  "motion design", "page transition", "scroll animation", "loading animation",
-  "css animation", "hover effect", "skeleton loader", "stagger animation"
-license: MIT
+description: >-
+  Use when adding purposeful CSS/JS UI micro-interactions, easing tokens, hover/press feedback, view transitions, or prefers-reduced-motion states.
 ---
 
 # Motion Design

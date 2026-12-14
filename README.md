@@ -1,14 +1,29 @@
 # CREATIVE_PLAN
 
-Workspace dự án Sáng tạo, Thương hiệu, Sự kiện, Thiết kế, Art Direction & Đề xuất Quảng cáo.
+Workspace dự án Sáng tạo, Thương hiệu, Sự kiện, Thiết kế, Art Direction, Video/Motion & Đề xuất Quảng cáo — vận hành bởi kiến trúc định tuyến kỹ năng **PRISM 4-Layer Architecture** và quy trình **5 Cổng Check-Back Bắt Buộc (`AGENTS.md`)**.
 
-## Kho Kỹ Năng Tích Hợp — 199 Agent Skills (`.agents/skills/`)
+---
 
-Danh mục đầy đủ 199 skill được lập chỉ mục tại [`.agents/references/SKILL_CATALOG.md`](.agents/references/SKILL_CATALOG.md):
+## 1. Kiến Trúc Quản Lý & Định Tuyến 303 Agent Skills (`PRISM`)
 
-1. **Ad Proposal Skills (`ilexlyu/ad-proposal-skills` — 7 skills):** Quy trình lập đề xuất quảng cáo từ brief, research, insight, creative methods, narrative, PPT visual đến delivery review.
-2. **Event Management Skills (`simonkoehler/event-skills` — 12 skills):** Lập kế hoạch, ngân sách, diễn giả, tài trợ, marketing, nội dung, đăng ký, hậu cần, triển lãm và phân tích sự kiện.
-3. **Design Skills (`ArnavPuri/designskills` — 29 skills):** Thiết kế đồ họa, hệ thống nhận diện, UI/UX, landing page, thuyết trình, tạo ảnh và video AI.
-4. **Brand Building Skills (`harveyiam/brand-building-skills` — 29 skills):** Chiến lược thương hiệu, định vị, đặt tên, thông điệp, giọng văn, bao bì, guideline và kênh tăng trưởng.
-5. **Visual Craft & Art Direction (`anthropics/skills` + `jakubkrehel/skills` + Custom Vietnamese Art Direction — 12 skills):** Dùng chữ ý nghĩa (`meaningful-typography`), Bố trí tọa độ quang học (`spatial-coordinate-layout`), Độ sáng & điều phối ánh sáng (`lighting-luminance-direction`), Đánh màu & hòa sắc OKLab (`color-grading-artistry`), `canvas-design`, `frontend-design`, `better-typography`, `better-layout`, `better-colors`, `better-ui`, `better-writing`, `theme-factory`.
-6. **Rampstack Complete Brand, Creative, SEO & Web Lifecycle (`rampstackco/claude-skills` — 110 skills):** Toàn bộ hệ sinh thái `creative-direction`, `art-direction`, `creative-brief`, `creative-brief-selector`, `ads-creative-development`, `ads-performance-analytics`, `paid-media-strategy`, `brand-archetype-system`, `brand-discovery`, `brand-ideation`, `logo-design`, `content-strategy`, `landing-page-copy`, `editorial-qa`, SEO/AEO/GEO suite, UX research và CRO.
+- **Tier 1 — Core Active (`.agents/skills/` — 20 skills nòng cốt, `100%` chuẩn SDO `"Use when..."`):**
+  - Chi phí khởi động siêu nhẹ chỉ **`~787 tokens/lượt`** (tiết kiệm **97.7%** so với nạp phẳng toàn bộ 303 skills, không bao giờ chạm ngưỡng cắt cụt `20KB Compaction Cliff`).
+  - Bao gồm: `prism`, `pre-handoff-checkback`, `meaningful-typography`, `spatial-coordinate-layout`, `lighting-luminance-direction`, `color-grading-artistry`, `design-context`, `brand-context`, `creative-direction`, `art-direction`, `ad-proposal-orchestrator`, `ad-creative-methods`, `event-orchestrator`, `poster-design`, `landing-page-design`, `presentation-design`, `motion-design`, `scenario-kinetic-film`, `scenario-motion-loops`, `editorial-qa`.
+- **Tier 2 — Workspace Cold Vault (`.agents/vault/` — 283 skills chuyên biệt, `0` startup tokens):**
+  - Lưu trữ toàn bộ các kho `ilexlyu/ad-proposal-skills`, `simonkoehler/event-skills`, `ArnavPuri/designskills`, `harveyiam/brand-building-skills`, `anthropics/skills`, `jakubkrehel/skills`, `rampstackco/claude-skills`, và `scenario-labs/skills` (gồm cả bộ After Effects & Video/3D).
+  - Được lập chỉ mục TF-IDF tại [`.agents/prism_index.json`](.agents/prism_index.json) và bảng Hub gọn tại [`.agents/skills/prism/references/_INDEX.md`](.agents/skills/prism/references/_INDEX.md).
+  - Tra cứu & định tuyến tức thì trên Windows:
+    ```powershell
+    powershell -NoProfile -ExecutionPolicy Bypass -File .agents/skills/prism/scripts/prism.ps1 audit
+    powershell -NoProfile -ExecutionPolicy Bypass -File .agents/skills/prism/scripts/prism.ps1 route "<mô tả công việc>"
+    ```
+
+---
+
+## 2. Dự Án Chiến Dịch Mẫu: Viettel (`projects/viettel-mo-mach-so/`)
+
+Chủ đề chiến lược năm: **“KHƠI MẠCH TỪ TIM — BẬT SỨC MẠNH VIỆT”** *(Technology with Heart · Theo cách của bạn)*:
+- **`index.html`:** Trang Landing Page chiến dịch đa phân khúc (B2C / SME / B2B-B2G) tích hợp khu vực Video & Animation trực tiếp.
+- **`poster.html`:** Key Visual Master đa khổ (`16:9` OOH/Slide & `4:5` Poster A3 với ảnh nền khoảng âm riêng biệt, xuất in PDF 300 DPI).
+- **`film/index.html`:** Phim ngắn **Kinetic Brand Launch Film 25.6 giây (60 FPS, 64 phách @ 150 BPM)** dựng trên engine `scenario-kinetic-film` kèm nhạc nền tổng hợp Web Audio.
+- **`motion-loop.html`:** Studio **Motion Loop 12 giây khép kín (`scenario-motion-loops`)** với 3 cảnh 3D/Canvas, 3 tông màu, 3 tỷ lệ khung (`16:9`, `9:16 Reels`, `4:5`) và nút **Xuất file video `.WEBM` HD** ngay trên trình duyệt.

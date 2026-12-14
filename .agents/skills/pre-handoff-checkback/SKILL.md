@@ -1,11 +1,7 @@
 ---
 name: pre-handoff-checkback
 description: >-
-  Mandatory pre-handoff QA and visual check-back protocol ("quy tắc check-back trước khi bàn giao")
-  for all posters, Key Visuals, landing pages, slides, banners, and creative copy. Run BEFORE
-  delivering any visual or editorial output to catch clipped glyphs (such as background-clip:text
-  cutting terminal letter crossbars like T/V/Y), collided Vietnamese diacritics, awkward line
-  breaks, text-over-subject collisions, viewport clipping, and cross-file copy drift.
+  Use when preparing to deliver or review any poster, Key Visual, landing page, slide, video, or copy to verify glyph integrity, Vietnamese diacritics, coordinates, contrast, and cross-file sync.
 ---
 
 # Pre-Handoff Check-Back Protocol (Quy Tắc Kiểm Định Bắt Buộc Trước Khi Bàn Giao)

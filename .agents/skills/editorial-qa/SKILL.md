@@ -1,9 +1,7 @@
 ---
 name: editorial-qa
-description: "Pre-publish QA framework for content. Brief adherence, voice consistency, fact accuracy, structure and clarity, AI-content audit, SEO and AEO compliance, internal linking and schema validation, QA at scale via sampling, the QA workflow, and the discipline that distinguishes catch-problems QA from checkbox QA. Triggers on editorial QA, content review, pre-publish review, content audit, content QA process, AI-content audit, hallucination check, content sampling, programmatic QA, voice consistency check, brief adherence check. Also triggers when a content team is shipping sloppy work, when AI-co-authored content is reaching publish unaudited, when a QA process burns reviewers out, or when a programmatic SEO set needs sampling discipline. On a voice consistency check, this skill owns checking a draft against an existing voice system at the publish gate; use `brand-voice` when the voice system itself needs defining or documenting."
-category: content
-catalog_summary: "Pre-publish QA framework: brief adherence, voice consistency, fact accuracy, AI-content audit, AEO/SEO compliance, sampling at scale, and the workflow that distinguishes catch-problems QA from process theater"
-display_order: 7
+description: >-
+  Use when auditing content, landing page copy, or AI-assisted drafts before publishing for brief adherence, voice drift, factual accuracy, and hallucinations.
 ---
 
 # Editorial QA
@@ -251,62 +249,9 @@ Detail in [`references/qa-at-scale-patterns.md`](references/qa-at-scale-patterns
 
 ---
 
-## The QA workflow
+## The QA workflow & common failure modes
 
-Ownership and sequencing.
-
-**Single QA owner per piece**, not a committee. The owner is accountable for what shipped. Committees diffuse accountability; nobody owns a problem that reaches readers.
-
-**Sequencing.** Run the gates in the order set by the sequencing template in [`references/qa-workflow-templates.md`](references/qa-workflow-templates.md), which owns the gate list and its order. Brief-adherence runs first: it is the cheapest gate that can halt a piece, and it catches the largest class of failures. The SEO/AEO and linking-and-schema gates sit near the end because most of their failures are auto-fixable and rarely halt anything. A final read closes the sequence.
-
-**Halt vs flag vs auto-fix.**
-
-- Brief-adherence and fact-accuracy can HALT (return to writer).
-- Voice and structure FLAG with suggestions; editor judgment decides whether to halt or revise inline.
-- SEO/AEO and schema typically auto-fix (slug, meta description, schema markup are mechanical edits the editor or a script can ship without writer involvement).
-
-**Escalation.** When QA finds a pattern (multiple pieces failing the same check), escalate to the brief author, the writer, or the editorial process owner. Pattern signals process problem, not just per-piece problem.
-
-Detail in [`references/qa-workflow-templates.md`](references/qa-workflow-templates.md).
-
----
-
-## Common failure modes
-
-Rapid-fire. Diagnoses in [`references/common-qa-failures.md`](references/common-qa-failures.md).
-
-- "Our QA process is a 47-item checklist nobody completes." Checkbox theater; cut to the checks that earned their keep.
-- "We caught zero problems in QA last quarter." Either the process is broken or the writers are extraordinary; investigate.
-- "Editor and writer disagree on voice." Voice guidelines are vague; document brand voice with concrete examples.
-- "AI hallucinations made it to publish." Fact-accuracy gate skipped or rushed; reinstate as halt-condition.
-- "Our pSEO set is shipping thin pages." Sampling discipline missing or thresholds not honored.
-- "QA takes longer than the writing." Wrong sequencing; brief-adherence early catches problems before voice/structure investment.
-- "Reviewers burn out." Checks that do not catch problems are taxing reviewer attention; cut them.
-- "Voice drifts halfway through long pieces." Sample mid-piece paragraphs, not just open and close.
-- "We never go back to evaluate." QA log archives feed pattern detection; quarterly review.
-- "Different editors apply different standards." Calibration sessions where editors review the same piece independently and reconcile.
-- "We ship and discover problems on social." QA was not catching the problem class that is reaching readers; add a check for that class.
-
----
-
-## The framework: 12 considerations for editorial QA
-
-When designing or auditing a QA process, walk these 12 considerations.
-
-1. **Catch-problems vs checkbox.** Every check earns its keep by catching a class of failure.
-2. **Brief-adherence first.** Cheapest, fastest, highest-value gate.
-3. **Fact-accuracy as halt-condition.** AI hallucinations do not ship to readers.
-4. **Voice consistency including mid-piece sampling.** Long pieces drift; sample throughout.
-5. **AI-content audit.** Pattern recognition for AI tells, hallucinations, voice drift.
-6. **Structure and clarity.** Lede, sectioning, even-ish length, specific endings.
-7. **SEO and AEO compliance.** Answer paragraphs, schema, entity coverage.
-8. **Internal linking and schema validation.** Outbound links live, anchor text varies, schema validates.
-9. **Sampling at scale.** Programmatic and high-volume sets need sampling, not full-audit.
-10. **Threshold gating.** Failure rate above threshold halts generation; document breaches.
-11. **Single QA owner per piece.** Accountability not diffused across committee.
-12. **Sequencing.** Brief-adherence to fact-accuracy to structure to AI-audit to voice to SEO/AEO to linking to schema.
-
-The output of the framework is a QA process the team can run repeatably: each check named, each owner named, each halt-condition documented, each sampling rule specified for programmatic surfaces.
+Single QA owner per piece; run brief-adherence and fact-accuracy first as halt-conditions before voice, structure, and SEO/AEO checks. Full sequencing, threshold gating, and failure diagnoses live in [eferences/qa-workflow-templates.md](references/qa-workflow-templates.md), [eferences/qa-at-scale-patterns.md](references/qa-at-scale-patterns.md), and [eferences/common-qa-failures.md](references/common-qa-failures.md).
 
 ---
 

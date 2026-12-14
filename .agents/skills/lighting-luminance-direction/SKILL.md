@@ -1,11 +1,7 @@
 ---
 name: lighting-luminance-direction
 description: >-
-  Perceptual brightness, 3-value luminance hierarchy, cinematic multi-point lighting,
-  exposure keys, and legibility scrims ("độ sáng & điều phối ánh sáng"). Use whenever
-  directing AI-generated visuals, Key Visual posters, hero backgrounds, dark/light UI
-  surfaces, or product mockups so focal subjects glow with dimensional depth and
-  typography maintains effortless contrast.
+  Use when directing brightness, 3-value OKLCH luminance hierarchy (squint test), Low-Key/High-Key exposure, multi-point rim lighting, or directional legibility scrims behind text.
 ---
 
 # Lighting & Luminance Direction (Nghệ Thuật Độ Sáng & Điều Phối Ánh Sáng)

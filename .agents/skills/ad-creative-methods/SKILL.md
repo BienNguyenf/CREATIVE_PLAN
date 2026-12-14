@@ -1,6 +1,7 @@
 ---
 name: ad-creative-methods
-description: "广告创意方法论 Skill。Use when the user already has a strategic insight, proposition, product angle, brand POV, or campaign strategy and needs to translate that strategy into persuasive creative expression, campaign territories, customer-facing narratives, platform content angles, or big idea candidates. It uses institution-style thinking lenses including Ogilvy/Deck of Brilliance, Hua & Hua, McKinsey, and Mountains public narrative, rather than generic brainstorming."
+description: >-
+  Use when translating a strategic insight or brand proposition into creative territories, campaign big ideas, or persuasive narratives using institutional creative lenses.
 ---
 
 # 创意方法论

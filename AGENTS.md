@@ -27,3 +27,10 @@ Mọi sản phẩm sáng tạo, thiết kế (Poster, Key Visual, Slide, UI, Lan
 
 ### Cổng 5: Kiểm Tra Đồng Bộ Đa File (Cross-File Consistency)
 - Khi thay đổi chủ đề, thông điệp hoặc thông số ở một ấn phẩm (ví dụ `poster.html`), bắt buộc rà soát và đồng bộ toàn bộ các file liên quan (`index.html`, `<title>`, `alt`, FAQ, Footer, `.agents/design-context.md`) để không tồn tại hai phiên bản câu chữ lệch nhau.
+
+---
+
+## Hệ Thống Định Tuyến Kỹ Năng PRISM (303 Skills — Tier 1 & Cold Vault)
+
+- **Tier 1 Active (`.agents/skills/` — 20 skills nòng cốt):** Luôn sẵn sàng với chi phí khởi động siêu nhẹ (`~787 tokens`).
+- **Tier 2 Cold Vault (`.agents/vault/` — 283 skills chuyên biệt, `0` startup tokens):** Khi nhiệm vụ cần chuyên môn sâu ngoài 20 skill Tier 1 (ví dụ SEO/AEO, After Effects, 3D, sự kiện chi tiết, quảng cáo đa kênh, UX/CRO...), hãy tra bảng chỉ mục gọn tại [`.agents/skills/prism/references/_INDEX.md`](.agents/skills/prism/references/_INDEX.md) hoặc chạy `powershell -NoProfile -ExecutionPolicy Bypass -File .agents/skills/prism/scripts/prism.ps1 route "<mô tả nhiệm vụ>"` để nạp đúng `SKILL.md` từ `.agents/vault/<skill>/SKILL.md` (`INLINE` nếu `< 8KB`, hoặc ủy quyền qua `invoke_subagent` theo cơ chế **Subagent Firewall** nếu gói tài liệu `>= 8KB`).

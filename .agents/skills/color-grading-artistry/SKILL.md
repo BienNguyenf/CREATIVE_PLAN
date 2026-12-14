@@ -1,11 +1,7 @@
 ---
 name: color-grading-artistry
 description: >-
-  Art-director color grading, 60-30-10 chroma distribution, warm-cool split-toning,
-  mud-free OKLab/OKLCH gradients, and atmospheric color harmony ("cách đánh màu").
-  Use whenever coloring posters, Key Visuals, brand campaigns, AI image prompts,
-  slides, or web experiences so colors feel cinematic, cohesive, and emotionally
-  resonant rather than flat default hex fills.
+  Use when grading visual palettes, applying 60-30-10 chroma budgets, warm-cool split-toning, mud-free OKLab gradients, or writing color-grading clauses for AI artwork.
 ---
 
 # Color Grading Artistry (Nghệ Thuật Đánh Màu & Phối Hòa Sắc)

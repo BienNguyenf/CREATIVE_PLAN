@@ -1,13 +1,7 @@
 ---
 name: presentation-design
-description: >
-  Design slide decks as HTML/CSS (custom or reveal.js): slide layouts on a fixed
-  16:9 canvas, presentation typography, slide charts, builds and transitions,
-  speaker notes, and PDF export. Use for decks presented or shared from the browser;
-  for native .pptx files use a PowerPoint-specific tool. Trigger phrases: "presentation",
-  "slide deck", "slides", "pitch deck", "keynote", "reveal.js",
-  "slide design", "presentation template", "speaker notes"
-license: MIT
+description: >-
+  Use when designing 16:9 HTML/CSS or reveal.js pitch decks, slide layouts, charts, speaker notes, and PDF-exportable presentations.
 ---
 
 # Presentation Design

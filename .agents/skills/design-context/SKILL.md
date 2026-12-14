@@ -1,13 +1,7 @@
 ---
 name: design-context
-description: >
-  Foundational design context skill. Establishes brand identity, color system, typography,
-  design style, and audience preferences, saved to .agents/design-context.md for every other
-  design skill to reuse. Trigger phrases: "set up design context", "define brand style",
-  "style guide setup", "initialize design", "set brand colors",
-  "use our brand". To build a full token system and components use design-system; to
-  generate a palette use color-palette; to create a logo and identity use brand-identity.
-license: MIT
+description: >-
+  Use when establishing, loading, or updating project brand identity tokens, WCAG color roles, typography stacks, or visual rules in .agents/design-context.md.
 ---
 
 # Design Context

@@ -1,11 +1,7 @@
 ---
 name: spatial-coordinate-layout
 description: >-
-  Exact X/Y canvas coordinate placement, optical grid systems, focal-point anchors,
-  negative-space budgets, and anti-collision bounding-box math ("cách bố trí tọa độ").
-  Use whenever laying out posters, Key Visuals, slide decks, banners, social graphics,
-  AI image compositions, or hero sections so every element sits on intentional optical
-  coordinates with zero accidental overlap or edge clipping.
+  Use when positioning elements on 16:9, 4:5, 9:16, or print canvases using exact (X%, Y%) optical coordinates, Golden Section anchors, negative-space budgets, and anti-collision bounds.
 ---
 
 # Spatial Coordinate Layout (Nghệ Thuật Bố Trí Tọa Độ & Khung Lưới Quang Học)

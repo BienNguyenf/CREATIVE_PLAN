@@ -1,11 +1,7 @@
 ---
 name: meaningful-typography
 description: >-
-  Semantic, expressive, and Vietnamese-aware typography art direction ("dùng chữ ý nghĩa").
-  Use whenever crafting headlines, Key Visual lockups, posters, slides, brand taglines,
-  social graphics, or hero sections where words and letterforms must carry conceptual
-  meaning, emotional tension, and flawless Vietnamese phrasing rhythm rather than generic
-  typesetting. Pairs with typography and better-typography.
+  Use when crafting headlines, taglines, Vietnamese couplets (cau doi), Key Visual type lockups, or phrase-unit line breaks so words carry conceptual meaning and clean diacritic clearance.
 ---
 
 # Meaningful Typography (Nghệ Thuật Dùng Chữ Ý Nghĩa)
